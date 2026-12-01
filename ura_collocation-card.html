@@ -40,15 +40,22 @@
     </a>
   </header>
 
+  <!-- データセット切替バー -->
+  <div class="max-w-3xl mx-auto w-full px-4 pt-3">
+    <div id="deck-selector" class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-900/90 border border-slate-800">
+      <!-- JSで動的生成 -->
+    </div>
+  </div>
+
   <!-- 50問区切りタブバー -->
-  <nav class="max-w-3xl mx-auto w-full px-4 pt-3">
+  <nav class="max-w-3xl mx-auto w-full px-4 pt-2.5">
     <div id="chunk-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2">
       <!-- JSで動的生成（1-50, 51-100, ...） -->
     </div>
   </nav>
 
   <!-- メインコンテンツ -->
-  <main class="flex-1 flex flex-col justify-center max-w-3xl mx-auto w-full px-4 py-4">
+  <main class="flex-1 flex flex-col justify-center max-w-3xl mx-auto w-full px-4 py-3">
 
     <!-- 進捗 & 操作バー -->
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 mb-3 px-1">
@@ -170,8 +177,24 @@
 
   <script>
     const CHUNK_SIZE = 50;
-    const STORAGE_KEY = 'ura_collocation_learned_ids_v1';
 
+    // 辞書データセット定義（既存データ＋今回追加データ）
+    const DATASETS = [
+      {
+        id: 'vol1',
+        label: '辞書 1（既存）',
+        file: 'collocation-sentences.json',
+        storageKey: 'ura_collocation_learned_ids_v1'
+      },
+      {
+        id: 'vol2',
+        label: '辞書 2（新規81語）',
+        file: 'collocation-sentences-2.json',
+        storageKey: 'ura_collocation_learned_ids_v2'
+      }
+    ];
+
+    let currentDatasetIndex = 0;
     let originalData = [];
     let currentChunkIndex = 0;
     let deck = [];
@@ -180,9 +203,13 @@
     let unlearnedOnly = false;
     let learnedSet = new Set();
 
+    function getCurrentDataset() {
+      return DATASETS[currentDatasetIndex];
+    }
+
     function loadLearned() {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        const saved = JSON.parse(localStorage.getItem(getCurrentDataset().storageKey) || '[]');
         learnedSet = new Set(saved);
       } catch (e) {
         learnedSet = new Set();
@@ -190,21 +217,50 @@
     }
 
     function saveLearned() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet]));
+      localStorage.setItem(getCurrentDataset().storageKey, JSON.stringify([...learnedSet]));
     }
 
-    async function init() {
+    function renderDatasetSelector() {
+      const container = document.getElementById('deck-selector');
+      container.innerHTML = '';
+      DATASETS.forEach((ds, idx) => {
+        const isActive = idx === currentDatasetIndex;
+        const btn = document.createElement('button');
+        btn.className = isActive
+          ? 'py-2 px-3 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm transition-all flex items-center justify-center gap-1.5'
+          : 'py-2 px-3 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 transition-all flex items-center justify-center gap-1.5';
+        btn.innerHTML = `<i class="fa-solid fa-book-open text-[11px]"></i><span>${ds.label}</span>`;
+        btn.onclick = () => switchDataset(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    async function switchDataset(datasetIdx) {
+      currentDatasetIndex = datasetIdx;
+      renderDatasetSelector();
       loadLearned();
+      const ds = getCurrentDataset();
+
+      document.getElementById('en-text').textContent = 'Loading...';
+      document.getElementById('progress').textContent = '読み込み中...';
+
       try {
-        const res = await fetch('collocation-sentences.json');
-        if (!res.ok) throw new Error('JSON読み込み失敗');
+        const res = await fetch(ds.file);
+        if (!res.ok) throw new Error(`${ds.file} 読み込み失敗`);
         originalData = await res.json();
         buildChunkTabs();
         selectChunk(0);
       } catch (err) {
-        document.getElementById('en-text').textContent = 'collocation-sentences.json が読み込めませんでした。';
+        originalData = [];
+        document.getElementById('chunk-tabs').innerHTML = '';
+        document.getElementById('en-text').textContent = `${ds.file} が読み込めませんでした。`;
         document.getElementById('progress').textContent = 'ERROR';
+        updateGlobalProgress();
       }
+    }
+
+    async function init() {
+      await switchDataset(0);
     }
 
     function getChunkItems(chunkIdx) {
@@ -238,7 +294,8 @@
     }
 
     function updateGlobalProgress() {
-      document.getElementById('total-progress').textContent = `全体進捗: ${learnedSet.size} / ${originalData.length} 学習済`;
+      const ds = getCurrentDataset();
+      document.getElementById('total-progress').textContent = `${ds.label} 進捗: ${learnedSet.size} / ${originalData.length} 学習済`;
     }
 
     function selectChunk(chunkIdx, targetId = null) {
@@ -324,7 +381,6 @@
           if (currentIndex >= deck.length) currentIndex = 0;
           render();
         } else {
-          // 学習済にしたら自動で次のカードへ進む
           nextCard();
         }
       }
@@ -386,9 +442,10 @@
 
     // 一覧モーダル関連
     function openListModal() {
+      if (originalData.length === 0) return;
       const startNum = currentChunkIndex * CHUNK_SIZE + 1;
       const endNum = Math.min((currentChunkIndex + 1) * CHUNK_SIZE, originalData.length);
-      document.getElementById('modal-title').textContent = `例文一覧（#${startNum} 〜 #${endNum}）`;
+      document.getElementById('modal-title').textContent = `${getCurrentDataset().label} 一覧（#${startNum} 〜 #${endNum}）`;
       document.getElementById('list-search').value = '';
       renderListTable();
       document.getElementById('list-modal').classList.remove('hidden');
