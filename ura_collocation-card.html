@@ -261,6 +261,7 @@
         try {
           const res = await fetch(SYNC_GAS_URL, {
             method: 'POST',
+            credentials: 'omit',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
               token: SYNC_TOKEN,
@@ -289,7 +290,7 @@
       }
       setSyncStatus('syncing', '同期中...');
       try {
-        const res = await fetch(`${SYNC_GAS_URL}?token=${encodeURIComponent(SYNC_TOKEN)}`);
+        const res = await fetch(`${SYNC_GAS_URL}?token=${encodeURIComponent(SYNC_TOKEN)}`, { credentials: 'omit' });
         const result = await res.json();
         if (result.status === 'success' && result.data) {
           let hasNewData = false;
