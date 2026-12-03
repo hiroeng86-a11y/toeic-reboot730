@@ -639,6 +639,11 @@
       }
     });
 
+    // 別アプリやスリープからこのタブに戻った瞬間に自動同期
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') pullFromCloud(false);
+    });
+
     init();
   </script>
 </body>
