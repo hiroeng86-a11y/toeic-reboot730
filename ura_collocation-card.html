@@ -19,7 +19,6 @@
     .glass-card:active {
       transform: scale(0.992);
     }
-    /* カスタムスクロールバー（タブバー用） */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -31,7 +30,12 @@
     <div class="flex items-center gap-2.5">
       <div class="h-6 w-1 bg-cyan-400 rounded-full"></div>
       <div>
-        <h1 class="text-base md:text-lg font-bold tracking-tight text-white">コロケーション例文カード</h1>
+        <div class="flex items-center gap-2">
+          <h1 class="text-base md:text-lg font-bold tracking-tight text-white">コロケーション例文カード</h1>
+          <span id="sync-badge" onclick="pullFromCloud(true)" title="クリックで手動同期" class="cursor-pointer text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 hover:border-cyan-500/50 transition-all">
+            <i class="fa-solid fa-cloud mr-1"></i>待機中
+          </span>
+        </div>
         <p id="total-progress" class="text-[11px] text-slate-400">全体進捗: 0 / 0 学習済</p>
       </div>
     </div>
@@ -176,6 +180,12 @@
   </footer>
 
   <script>
+    // ==========================================
+    // クラウド同期設定（ここに新規作成したGASのURLを貼り付け）
+    // ==========================================
+    const SYNC_GAS_URL = "https://script.google.com/macros/s/AKfycbwjN8S8jzqiXCBibfoFxcyMi4uuFSuZYaHUL_hzswgB-gd7lK2GxubdkO6IMVeh1jY/exec";
+    const SYNC_TOKEN = "8686";
+
     const CHUNK_SIZE = 50;
 
     // 辞書データセット定義（既存データ＋今回追加データ）
@@ -202,9 +212,28 @@
     let isFlipped = false;
     let unlearnedOnly = false;
     let learnedSet = new Set();
+    let syncTimer = null;
 
     function getCurrentDataset() {
       return DATASETS[currentDatasetIndex];
+    }
+
+    function setSyncStatus(state, text) {
+      const badge = document.getElementById('sync-badge');
+      if (!badge) return;
+      if (state === 'syncing') {
+        badge.className = 'cursor-pointer text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/40 transition-all';
+        badge.innerHTML = `<i class="fa-solid fa-rotate fa-spin mr-1"></i>${text}`;
+      } else if (state === 'ok') {
+        badge.className = 'cursor-pointer text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition-all';
+        badge.innerHTML = `<i class="fa-solid fa-cloud-check mr-1"></i>${text}`;
+      } else if (state === 'error') {
+        badge.className = 'cursor-pointer text-[10px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/40 transition-all';
+        badge.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i>${text}`;
+      } else {
+        badge.className = 'cursor-pointer text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 transition-all';
+        badge.innerHTML = `<i class="fa-solid fa-cloud mr-1"></i>${text}`;
+      }
     }
 
     function loadLearned() {
@@ -217,7 +246,86 @@
     }
 
     function saveLearned() {
-      localStorage.setItem(getCurrentDataset().storageKey, JSON.stringify([...learnedSet]));
+      const key = getCurrentDataset().storageKey;
+      const idsArray = [...learnedSet];
+      localStorage.setItem(key, JSON.stringify(idsArray));
+      schedulePushToCloud(key, idsArray);
+    }
+
+    // 連続クリック時の通信負荷を抑えつつバックグラウンドでクラウド保存
+    function schedulePushToCloud(storageKey, idsArray) {
+      if (!SYNC_GAS_URL || !SYNC_GAS_URL.startsWith('https://')) return;
+      setSyncStatus('syncing', '保存中...');
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(async () => {
+        try {
+          const res = await fetch(SYNC_GAS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              token: SYNC_TOKEN,
+              storageKey: storageKey,
+              ids: idsArray
+            })
+          });
+          const result = await res.json();
+          if (result.status === 'success') {
+            setSyncStatus('ok', '同期済');
+          } else {
+            setSyncStatus('error', '同期失敗');
+          }
+        } catch (err) {
+          console.error('Cloud push error:', err);
+          setSyncStatus('error', 'オフライン');
+        }
+      }, 600);
+    }
+
+    // 起動時・手動タップ時にクラウドから最新進捗を取得してローカルと統合
+    async function pullFromCloud(isManual = false) {
+      if (!SYNC_GAS_URL || !SYNC_GAS_URL.startsWith('https://')) {
+        setSyncStatus('idle', 'URL未設定');
+        return;
+      }
+      setSyncStatus('syncing', '同期中...');
+      try {
+        const res = await fetch(`${SYNC_GAS_URL}?token=${encodeURIComponent(SYNC_TOKEN)}`);
+        const result = await res.json();
+        if (result.status === 'success' && result.data) {
+          let hasNewData = false;
+          DATASETS.forEach(ds => {
+            const localArr = JSON.parse(localStorage.getItem(ds.storageKey) || '[]');
+            const remoteArr = Array.isArray(result.data[ds.storageKey]) ? result.data[ds.storageKey] : [];
+            // 手動リセット直後でなければ和集合でマージし、初回端末にもクラウド進捗を反映
+            const merged = isManual && remoteArr.length > 0
+              ? remoteArr
+              : [...new Set([...localArr, ...remoteArr])];
+
+            if (merged.length !== localArr.length) {
+              localStorage.setItem(ds.storageKey, JSON.stringify(merged));
+              hasNewData = true;
+            }
+            // ローカルにしかない未送信分があればクラウドへ押し上げ
+            if (merged.length > remoteArr.length) {
+              schedulePushToCloud(ds.storageKey, merged);
+            }
+          });
+
+          loadLearned();
+          if (hasNewData && originalData.length > 0) {
+            selectChunk(currentChunkIndex);
+            if (!document.getElementById('list-modal').classList.contains('hidden')) {
+              renderListTable();
+            }
+          }
+          setSyncStatus('ok', '同期済');
+        } else {
+          setSyncStatus('error', '認証エラー');
+        }
+      } catch (err) {
+        console.error('Cloud pull error:', err);
+        setSyncStatus('error', 'オフライン');
+      }
     }
 
     function renderDatasetSelector() {
@@ -261,6 +369,7 @@
 
     async function init() {
       await switchDataset(0);
+      pullFromCloud(false);
     }
 
     function getChunkItems(chunkIdx) {
@@ -440,7 +549,6 @@
       window.speechSynthesis.speak(uttr);
     }
 
-    // 一覧モーダル関連
     function openListModal() {
       if (originalData.length === 0) return;
       const startNum = currentChunkIndex * CHUNK_SIZE + 1;
