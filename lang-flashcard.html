@@ -400,8 +400,8 @@
         <div class="flex items-start gap-3 bg-[#F4F7FB] p-3 rounded-xl border border-[#DCE4EE]">
           <span class="w-6 h-6 rounded-full bg-[#102542] text-white font-chakra font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
           <div>
-            <div class="font-bold text-[#102542] text-sm mb-0.5">10問〜20問ずつの短いセットで反復</div>
-            <p class="text-slate-600">最初は<strong>「未習得」</strong>だけが抽出されます。右上の<strong>「教材・設定」</strong>から「前置詞ベスト100」や「重要動詞」を選び、1セットずつ完走を目指しましょう。</p>
+            <div class="font-bold text-[#102542] text-sm mb-0.5">まず「一覧」で知っている単語にレ点を入れる</div>
+            <p class="text-slate-600">右上の<strong>「一覧」</strong>から辞書の全フレーズを見渡し、すでに知っている表現のチェックボックスを押して「習得済」にすると学習時間を大幅に短縮できます。</p>
           </div>
         </div>
 
@@ -436,7 +436,7 @@
       <div class="flex items-center justify-between pb-3 border-b border-[#DCE4EE]">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-list-ul text-[#CD2D2D]"></i>
-          <h3 class="text-sm sm:text-base font-bold text-[#102542]">収録フレーズ一覧</h3>
+          <h3 class="text-sm sm:text-base font-bold text-[#102542]">収録フレーズ全件一覧</h3>
           <span class="text-xs text-slate-500 font-mono" id="modalListCount"></span>
         </div>
         <button id="btnCloseList" class="text-slate-400 hover:text-[#102542] text-lg p-1 cursor-pointer">
@@ -444,7 +444,10 @@
         </button>
       </div>
 
-      <div class="py-3">
+      <div class="py-2.5 space-y-2">
+        <p class="text-[11px] text-slate-500 font-medium">
+          <i class="fa-solid fa-circle-info text-[#CD2D2D] mr-1"></i>右上のボタンをタップするとカードをめくらずに「習得済」へ切り替えられます。
+        </p>
         <div class="relative">
           <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-xs text-slate-400"></i>
           <input type="text" id="listSearchInput" oninput="filterList()" placeholder="英語フレーズ、日本語訳で検索..." 
@@ -752,7 +755,6 @@
       }
     }
 
-    // 表面表示時にタイマーが設定されていれば、カウントダウン後に自動で裏面をめくる（裏面では止まる）
     function startFrontAutoFlipTimer() {
       clearFrontTimer();
       const timerSec = parseInt(timerSelect.value, 10);
@@ -877,14 +879,12 @@
       saveMastered();
       updateUnmasteredCount();
 
-      // 最終問題に到達したら完走モーダルを表示
       if (currentIndex >= activeDeck.length - 1) {
         openCompletionModal();
         return;
       }
 
       if (filterMode === 'review' && isMastered) {
-        // 未習得フィルタ中はリストが1つ縮むため同じindexで次の問題を表示
         activeDeck.splice(currentIndex, 1);
         if (activeDeck.length === 0) {
           openCompletionModal();
@@ -922,7 +922,6 @@
         document.getElementById('completionSummaryText').textContent = `素晴らしいです！この範囲のフレーズをすべて習得済みにしました。`;
       }
 
-      // 次のステージまたは次の辞書があるか判定
       if (!stageSelectContainer.classList.contains('hidden') && currentStageIndex + 1 < stageSelect.options.length) {
         nextLabel.textContent = `次のステージ（Stage ${currentStageIndex + 2}）へ進む`;
       } else {
@@ -1017,26 +1016,47 @@
       }
     }, { passive: true });
 
-    // 一覧モーダル
+    // 一覧モーダル（選んだ辞書の全件を表示＆ワンタップ習得チェック対応）
     function openListModal() {
-      renderList(currentWords);
+      renderList(rawDictWords);
       listModal.classList.remove('hidden');
       document.getElementById('listSearchInput').value = '';
     }
 
     function closeListModal() {
       listModal.classList.add('hidden');
+      updateUnmasteredCount();
+      if (filterMode === 'review') {
+        rebuildDeck();
+      } else {
+        loadCard(currentIndex);
+      }
     }
 
     function filterList() {
       const q = document.getElementById('listSearchInput').value.toLowerCase();
-      const filtered = currentWords.filter(item => {
+      const filtered = rawDictWords.filter(item => {
         const w = ((item.front || item.word || item.phrase || item.english || "") + " " + (item.answer || "")).toLowerCase();
         const m = (item.meaning || item.japanese || "").toLowerCase();
         const ex = (item.example || item.example_en || "").toLowerCase();
         return w.includes(q) || m.includes(q) || ex.includes(q);
       });
       renderList(filtered);
+    }
+
+    function toggleMasteredFromList(e, key, btnEl) {
+      e.stopPropagation();
+      if (masteredSet.has(key)) {
+        masteredSet.delete(key);
+        btnEl.className = 'px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-[#CD2D2D] border border-red-200 text-[11px] font-bold flex items-center gap-1 transition cursor-pointer';
+        btnEl.innerHTML = '<i class="fa-regular fa-square"></i><span>未習得</span>';
+      } else {
+        masteredSet.add(key);
+        btnEl.className = 'px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-700 text-[11px] font-bold flex items-center gap-1 transition cursor-pointer';
+        btnEl.innerHTML = '<i class="fa-solid fa-square-check"></i><span>習得済</span>';
+      }
+      saveMastered();
+      updateUnmasteredCount();
     }
 
     function renderList(items) {
@@ -1063,13 +1083,28 @@
             <span class="text-[10px] font-mono text-[#102542] font-bold px-2 py-0.5 rounded bg-white border border-[#DCE4EE]">
               ${item.category || 'Phrase'}
             </span>
-            ${isMastered ? '<span class="text-[9px] px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 border border-emerald-300 font-bold">習得済</span>' : '<span class="text-[9px] px-1.5 py-0.2 rounded bg-red-50 text-[#CD2D2D] border border-red-200 font-bold">未習得</span>'}
+            <button type="button" class="toggle-mastered-btn ${isMastered 
+              ? 'px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-700 text-[11px] font-bold flex items-center gap-1 transition cursor-pointer' 
+              : 'px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-[#CD2D2D] border border-red-200 text-[11px] font-bold flex items-center gap-1 transition cursor-pointer'}">
+              <i class="${isMastered ? 'fa-solid fa-square-check' : 'fa-regular fa-square'}"></i>
+              <span>${isMastered ? '習得済' : '未習得'}</span>
+            </button>
           </div>
           <div class="text-sm font-bold text-[#102542]">${wordText}</div>
           <div class="text-xs font-bold text-[#CD2D2D]">${meanText}</div>
           ${exEn ? `<div class="text-[11px] text-slate-600 bg-white p-2 rounded-lg border border-[#DCE4EE] italic font-semibold">${exEn}</div>` : ''}
         `;
+
+        const toggleBtn = row.querySelector('.toggle-mastered-btn');
+        toggleBtn.addEventListener('click', (e) => toggleMasteredFromList(e, key, toggleBtn));
+
         row.addEventListener('click', () => {
+          const idxInRaw = rawDictWords.findIndex(it => getItemKey(it) === key);
+          if (idxInRaw !== -1 && !stageSelectContainer.classList.contains('hidden')) {
+            const targetStage = Math.floor(idxInRaw / STAGE_CHUNK_SIZE);
+            stageSelect.value = targetStage;
+            changeStage();
+          }
           filterMode = 'all';
           syncFilterButtons();
           document.getElementById('deckSizeSelect').value = 'all';
