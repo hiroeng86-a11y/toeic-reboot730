@@ -1,4 +1,3 @@
-<!-- 対象ファイル: lang-flashcard.html (学習優先度最適化・初見ガイド・未習得デフォルト・フリップチラつき防止版) -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -29,9 +28,6 @@
     .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
     .rotate-y-180 { transform: rotateY(180deg); }
 
-    .kobe-navy { color: #102542; }
-    .kobe-red { color: #CD2D2D; }
-
     .card-surface {
       background: #FFFFFF;
       border: 1px solid #DCE4EE;
@@ -49,7 +45,6 @@
       border-color: #CD2D2D;
       box-shadow: 0 0 14px rgba(205, 45, 45, 0.2);
     }
-    /* タップ可能なボタンの押し心地強化 */
     .tactile-btn {
       box-shadow: 0 2px 5px rgba(16, 37, 66, 0.08);
       transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
@@ -103,49 +98,66 @@
       </div>
     </div>
 
-    <!-- 引き出し式・設定パネル（優先度順に再編） -->
+    <!-- 引き出し式・設定パネル -->
     <div id="settingsDrawer" class="hidden border-t border-[#DCE4EE] bg-white px-4 py-3.5 shadow-lg">
       <div class="max-w-lg mx-auto space-y-3 text-xs">
-        <!-- 教材選択（学習優先度順：重要動詞まとめ → 群動詞 → 超頻出基本動詞 → 一般ビジネス → 全結合） -->
+        <!-- 教材選択（カテゴリーグループ整理） -->
         <div class="space-y-1">
           <label for="dictSelect" class="font-bold text-slate-600 flex items-center justify-between">
-            <span><i class="fa-solid fa-book text-[#CD2D2D] mr-1"></i>教材・辞書を選択（上から優先順）</span>
+            <span><i class="fa-solid fa-book text-[#CD2D2D] mr-1"></i>教材・コースを選択</span>
           </label>
           <select id="dictSelect" class="w-full bg-[#F4F7FB] text-[#102542] border-2 border-[#DCE4EE] rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#CD2D2D] cursor-pointer">
-            <option value="words-verbs.json" selected>★ 最優先：重要動詞まとめ (混合版)</option>
-            <option value="words-deck1_intransitive_100.json">① 群動詞：自動詞＋前置詞 (100選)</option>
-            <option value="words-deck2_transitive_80.json">② 群動詞：他動詞＋O＋前置詞 (80選)</option>
-            <option value="words-deck3_basic_100.json">③ 群動詞：基本動詞＋副詞・前置詞 (100選)</option>
-            <option value="words-take.json">④ 基本動詞 (最頻出)：take</option>
-            <option value="words-make.json">⑤ 基本動詞 (最頻出)：make</option>
-            <option value="words-have.json">⑥ 基本動詞 (最頻出)：have</option>
-            <option value="words-get.json">⑦ 基本動詞 (最頻出)：get</option>
-            <option value="words-give.json">⑧ 基本動詞 (頻出)：give</option>
-            <option value="words-hold.json">⑨ 基本動詞 (頻出)：hold</option>
-            <option value="words-run.json">⑩ 基本動詞 (多義)：run</option>
-            <option value="words.json">⑪ 一般ビジネス・頻出コロケーション (約400語)</option>
-            <option value="ALL">⑫ すべての辞書を結合 (全データ一括)</option>
+            <optgroup label="🔥 特集：前置詞ベスト100">
+              <option value="words-prep-in.json">【第1弾】前置詞「in ＋ 名詞」頻出TOP10</option>
+            </optgroup>
+            <optgroup label="★ 最優先：重要動詞・群動詞">
+              <option value="words-verbs.json" selected>★ 最優先：重要動詞まとめ (混合版)</option>
+              <option value="words-deck1_intransitive_100.json">① 群動詞：自動詞＋前置詞 (100選)</option>
+              <option value="words-deck2_transitive_80.json">② 群動詞：他動詞＋O＋前置詞 (80選)</option>
+              <option value="words-deck3_basic_100.json">③ 群動詞：基本動詞＋副詞・前置詞 (100選)</option>
+            </optgroup>
+            <optgroup label="📘 基本動詞マスター">
+              <option value="words-take.json">④ 基本動詞 (最頻出)：take</option>
+              <option value="words-make.json">⑤ 基本動詞 (最頻出)：make</option>
+              <option value="words-have.json">⑥ 基本動詞 (最頻出)：have</option>
+              <option value="words-get.json">⑦ 基本動詞 (最頻出)：get</option>
+              <option value="words-give.json">⑧ 基本動詞 (頻出)：give</option>
+              <option value="words-hold.json">⑨ 基本動詞 (頻出)：hold</option>
+              <option value="words-run.json">⑩ 基本動詞 (多義)：run</option>
+            </optgroup>
+            <optgroup label="🏢 一般ビジネス（20問ステージ別・全結合）">
+              <option value="words.json">⑪ 一般ビジネス・コロケーション</option>
+              <option value="ALL">⑫ すべての辞書を結合 (全データ一括)</option>
+            </optgroup>
           </select>
         </div>
 
-        <!-- 2列：出題数 ＆ 自動タイマー -->
+        <!-- ステージ選択（大容量辞書用：20問区切り） -->
+        <div id="stageSelectContainer" class="hidden space-y-1">
+          <label for="stageSelect" class="font-bold text-[#102542] flex items-center justify-between">
+            <span><i class="fa-solid fa-layer-group text-[#CD2D2D] mr-1"></i>ステージ選択（20問ずつ区切り）</span>
+          </label>
+          <select id="stageSelect" onchange="changeStage()" class="w-full bg-amber-50/70 text-[#102542] border border-amber-300 rounded-xl px-3 py-2 text-xs font-bold focus:outline-none cursor-pointer">
+          </select>
+        </div>
+
+        <!-- 2列：出題順・上限 ＆ 表面自動めくりタイマー -->
         <div class="grid grid-cols-2 gap-2.5">
           <div class="space-y-1">
-            <label for="deckSizeSelect" class="font-bold text-slate-500">1回の出題数</label>
+            <label for="deckSizeSelect" class="font-bold text-slate-500">1セットの出題数</label>
             <select id="deckSizeSelect" onchange="changeDeckSize(this.value)" class="w-full bg-[#F4F7FB] text-[#102542] border border-[#DCE4EE] rounded-xl px-2.5 py-2 text-xs font-bold focus:outline-none cursor-pointer">
               <option value="10" selected>10問（サクッと）</option>
-              <option value="20">20問</option>
-              <option value="50">50問</option>
-              <option value="all">全問</option>
+              <option value="20">20問（標準ステージ）</option>
+              <option value="all">選択範囲をすべて</option>
             </select>
           </div>
           <div class="space-y-1">
-            <label for="timerSelect" class="font-bold text-slate-500">自動送りタイマー</label>
+            <label for="timerSelect" class="font-bold text-slate-500">表面→自動めくり</label>
             <select id="timerSelect" class="w-full bg-[#F4F7FB] text-[#102542] border border-[#DCE4EE] rounded-xl px-2.5 py-2 text-xs font-bold focus:outline-none cursor-pointer">
-              <option value="0">OFF（手動）</option>
-              <option value="3">3秒（即断）</option>
-              <option value="10" selected>10秒（標準）</option>
-              <option value="15">15秒（音読）</option>
+              <option value="0" selected>OFF（手動・おすすめ）</option>
+              <option value="3">3秒で答えを表示</option>
+              <option value="5">5秒で答えを表示</option>
+              <option value="10">10秒で答えを表示</option>
             </select>
           </div>
         </div>
@@ -175,13 +187,13 @@
       <div class="flex items-center justify-between text-xs gap-2">
         <div class="flex items-center gap-1.5 min-w-0">
           <span class="font-chakra font-bold text-sm text-[#102542] shrink-0" id="progressIndex">0 / 0</span>
-          <button onclick="toggleSettingsDrawer()" class="inline-flex items-center gap-1 text-[11px] font-bold text-[#102542] bg-white hover:bg-red-50 px-2 py-0.5 rounded-md border border-[#DCE4EE] hover:border-[#CD2D2D] truncate max-w-[175px] transition cursor-pointer" title="クリックして辞書を変更">
+          <button onclick="toggleSettingsDrawer()" class="inline-flex items-center gap-1 text-[11px] font-bold text-[#102542] bg-white hover:bg-red-50 px-2 py-0.5 rounded-md border border-[#DCE4EE] hover:border-[#CD2D2D] truncate max-w-[185px] transition cursor-pointer" title="クリックして辞書を変更">
             <span id="currentDictLabel" class="truncate">重要動詞まとめ</span>
             <i class="fa-solid fa-caret-down text-[10px] text-[#CD2D2D] shrink-0"></i>
           </button>
         </div>
 
-        <!-- 未習得（デフォルト） / すべて 切り替えピル -->
+        <!-- 未習得 / すべて 切り替えピル -->
         <div class="inline-flex rounded-full bg-white p-0.5 border border-[#DCE4EE] shadow-2xs shrink-0">
           <button onclick="setFilterMode('review')" id="btnFilterReview" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#CD2D2D] text-white transition cursor-pointer">
             未習得 <span id="unmasteredBadge" class="font-chakra">0</span>
@@ -198,15 +210,14 @@
       </div>
     </div>
 
-    <!-- 3Dフラッシュカード本体（スワイプ＆タップ対応） -->
-    <div id="cardTouchArea" class="w-full flex-1 min-h-[360px] sm:min-h-[400px] max-h-[480px] perspective-1000 cursor-pointer my-1" onclick="flipCard()">
+    <!-- 3Dフラッシュカード本体 -->
+    <div id="cardTouchArea" class="w-full flex-1 min-h-[350px] sm:min-h-[390px] max-h-[470px] perspective-1000 cursor-pointer my-1" onclick="flipCard()">
       <div id="flashCard" class="w-full h-full relative transform-style-3d transition-transform duration-500 rounded-3xl">
 
         <!-- ==========================================
-             【表面】極限までシンプル（フレーズと音声のみ）
+             【表面】シンプル（フレーズと音声のみ）
              ========================================== -->
-        <div class="card-surface rounded-3xl p-6 flex flex-col justify-between items-center text-center h-full min-h-[360px] sm:min-h-[400px]">
-          <!-- 上部：極小カテゴリタグ & ステータス -->
+        <div class="card-surface rounded-3xl p-6 flex flex-col justify-between items-center text-center h-full min-h-[350px] sm:min-h-[390px]">
           <div class="w-full flex items-center justify-between gap-2">
             <span id="cardCategoryBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#F4F7FB] text-slate-600 border border-[#DCE4EE] truncate max-w-[200px]">
               COLLOCATION
@@ -216,22 +227,19 @@
             </span>
           </div>
 
-          <!-- 中央：主役の英語フレーズのみをドーンと表示 -->
           <div class="my-auto px-2 space-y-5 w-full flex flex-col items-center">
             <div id="cardWord" class="font-black text-[#102542] text-3xl sm:text-4xl tracking-tight leading-snug transition-all duration-200">
               読み込み中...
             </div>
 
-            <!-- 独立した大きな音声再生ボタン（押せる感アップ） -->
             <button onclick="playSpeech(event)" class="tactile-btn px-4 py-2.5 rounded-full bg-[#F4F7FB] hover:bg-red-50 border-2 border-[#DCE4EE] hover:border-[#CD2D2D] text-[#102542] hover:text-[#CD2D2D] flex items-center justify-center gap-2 text-sm font-bold cursor-pointer" title="発音を聴く">
               <i class="fa-solid fa-volume-high text-base text-[#CD2D2D]"></i>
               <span>発音を聴く</span>
             </button>
           </div>
 
-          <!-- 下部：操作ヒント & ドットインジケーター -->
           <div class="flex flex-col items-center gap-1.5">
-            <span class="text-[11px] font-semibold text-slate-400">
+            <span id="frontHintText" class="text-[11px] font-semibold text-slate-400">
               <i class="fa-solid fa-hand-pointer mr-1 text-slate-300"></i>カードをタップして裏面（答え）へ
             </span>
             <div class="flex items-center gap-1.5">
@@ -242,10 +250,9 @@
         </div>
 
         <!-- ==========================================
-             【裏面】充実の解説・意味・例文・発音
+             【裏面】解説・意味・例文・発音（自動送りは行わず一時停止）
              ========================================== -->
-        <div id="cardBackFace" class="absolute inset-0 backface-hidden rotate-y-180 card-surface rounded-3xl p-5 sm:p-6 flex flex-col justify-between text-left h-full min-h-[360px] sm:min-h-[400px] border-2 border-[#102542] overflow-y-auto">
-          <!-- 上部：ラベル & 発音ボタン -->
+        <div id="cardBackFace" class="absolute inset-0 backface-hidden rotate-y-180 card-surface rounded-3xl p-5 sm:p-6 flex flex-col justify-between text-left h-full min-h-[350px] sm:min-h-[390px] border-2 border-[#102542] overflow-y-auto">
           <div class="w-full flex items-center justify-between pb-2.5 border-b border-[#DCE4EE]">
             <span class="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
               <i class="fa-solid fa-circle-check"></i> ANSWER &amp; CONTEXT
@@ -255,9 +262,7 @@
             </button>
           </div>
 
-          <!-- 中央：意味 ＋ 正解フレーズ ＋ 例文・対訳 -->
           <div class="my-auto py-3 space-y-3.5">
-            <!-- 1. 意味（大きく赤字でインパクト重視） -->
             <div>
               <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">意味</div>
               <div id="cardMeaning" class="text-2xl sm:text-3xl font-black text-[#CD2D2D] leading-tight">
@@ -265,13 +270,11 @@
               </div>
             </div>
 
-            <!-- 2. 正解フレーズ（穴埋め問題の場合や確認用） -->
             <div id="cardAnswerBox" class="bg-[#F4F7FB] rounded-xl px-3.5 py-2.5 border border-[#DCE4EE]">
               <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">フレーズ / 正解</div>
               <div id="cardAnswerPhrase" class="text-base sm:text-lg font-extrabold text-[#102542]">--</div>
             </div>
 
-            <!-- 3. コンテクスト例文（英語＋日本語） -->
             <div class="bg-[#F4F7FB] rounded-xl p-3.5 border border-[#DCE4EE] space-y-1.5">
               <div class="text-[10px] font-bold text-[#102542] uppercase tracking-wider flex items-center gap-1">
                 <i class="fa-solid fa-quote-left text-[#CD2D2D]"></i> 実戦コンテクスト例文
@@ -285,9 +288,8 @@
             </div>
           </div>
 
-          <!-- 下部：タイマー表示 & ドットインジケーター（裏面＝右が濃い） -->
           <div class="w-full flex items-center justify-between pt-1">
-            <span id="timerStatusText" class="text-[11px] text-slate-400 font-medium">タップで表面へ</span>
+            <span class="text-[11px] text-slate-400 font-medium">下のボタンで習得判定（またはタップで表面へ）</span>
             <div class="flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-[#DCE4EE]"></span>
               <span class="w-4 h-1.5 rounded-full bg-[#CD2D2D]"></span>
@@ -298,9 +300,9 @@
       </div>
     </div>
 
-    <!-- スマート下部アクションエリア（ボタンの視認性・押下感を強化） -->
+    <!-- 下部アクションエリア -->
     <div class="w-full pt-2 pb-3">
-      <!-- ① 表面のときの操作バー -->
+      <!-- ① 表面の操作バー -->
       <div id="frontActionBar" class="flex items-center gap-2">
         <button onclick="prevCard()" class="tactile-btn px-3 py-3.5 rounded-2xl bg-white hover:bg-[#F4F7FB] border-2 border-[#DCE4EE] hover:border-[#102542] text-[#102542] font-bold text-xs flex flex-col items-center justify-center gap-0.5 shrink-0 cursor-pointer" title="前のカードへ">
           <i class="fa-solid fa-chevron-left text-sm"></i>
@@ -316,7 +318,7 @@
         </button>
       </div>
 
-      <!-- ② 裏面のときの習得判定バー（2択に集中） -->
+      <!-- ② 裏面の習得判定バー -->
       <div id="backActionBar" class="hidden grid grid-cols-2 gap-3">
         <button onclick="handleGrade(false)" class="tactile-btn py-3.5 px-4 rounded-2xl bg-white hover:bg-red-50 border-2 border-[#CD2D2D] text-[#CD2D2D] font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
           <i class="fa-solid fa-rotate-left text-base"></i>
@@ -330,6 +332,54 @@
     </div>
 
   </main>
+
+  <!-- 🎉 ステージ・セット完走おめでとうモーダル（純粋学習特化） -->
+  <div id="completionModal" class="fixed inset-0 bg-[#102542]/80 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+    <div class="max-w-md w-full bg-white rounded-3xl p-6 border-2 border-[#102542] shadow-2xl space-y-5 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 mx-auto flex items-center justify-center text-2xl shadow-inner">
+        <i class="fa-solid fa-trophy"></i>
+      </div>
+      
+      <div class="space-y-1.5">
+        <div class="text-xs font-black tracking-widest text-[#CD2D2D] uppercase">STAGE CLEAR</div>
+        <h3 class="text-xl font-black text-[#102542]">一周完走おめでとうございます！</h3>
+        <p id="completionSummaryText" class="text-xs text-slate-600 leading-relaxed pt-1">
+          このセットの学習が完了しました。次のステップを選んで定着を固めましょう。
+        </p>
+      </div>
+
+      <!-- 習得状況サマリーボックス -->
+      <div class="bg-[#F4F7FB] rounded-2xl p-3.5 border border-[#DCE4EE] flex items-center justify-around">
+        <div>
+          <div class="text-[10px] font-bold text-slate-400">今回のセット数</div>
+          <div id="compTotalCount" class="font-chakra text-xl font-black text-[#102542]">10 語</div>
+        </div>
+        <div class="h-8 w-[1px] bg-[#DCE4EE]"></div>
+        <div>
+          <div class="text-[10px] font-bold text-slate-400">現在の未習得残り</div>
+          <div id="compRemainCount" class="font-chakra text-xl font-black text-[#CD2D2D]">0 語</div>
+        </div>
+      </div>
+
+      <!-- 3つの純粋学習アクション -->
+      <div class="space-y-2.5 pt-1">
+        <button id="btnCompRetryUnmastered" onclick="retryUnmasteredFromComplete()" class="tactile-btn w-full py-3.5 px-4 rounded-2xl bg-[#CD2D2D] hover:bg-red-700 text-white font-black text-sm flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span id="btnCompRetryLabel">未習得の単語だけを復習する</span>
+        </button>
+
+        <button id="btnCompNextStage" onclick="proceedNextFromComplete()" class="tactile-btn w-full py-3.5 px-4 rounded-2xl bg-[#102542] hover:bg-[#1a3860] text-white font-black text-sm flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-forward-step text-amber-400"></i>
+          <span id="btnCompNextLabel">次のセット（新しい問題）へ進む</span>
+        </button>
+
+        <button onclick="openListFromComplete()" class="tactile-btn w-full py-2.5 px-4 rounded-xl bg-[#F4F7FB] hover:bg-slate-200/70 border border-[#DCE4EE] text-[#102542] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-list-ul text-[#CD2D2D]"></i>
+          <span>この教材のフレーズ一覧を確認する</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- 初見向け・操作ガイドモーダル -->
   <div id="helpModal" class="fixed inset-0 bg-[#102542]/75 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
@@ -350,16 +400,16 @@
         <div class="flex items-start gap-3 bg-[#F4F7FB] p-3 rounded-xl border border-[#DCE4EE]">
           <span class="w-6 h-6 rounded-full bg-[#102542] text-white font-chakra font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
           <div>
-            <div class="font-bold text-[#102542] text-sm mb-0.5">まずは「未習得」を上から順に潰す</div>
-            <p class="text-slate-600">最初は<strong>「未習得」</strong>だけが抽出されます。右上の<strong>「教材・設定」</strong>から、上の優先順（重要動詞 → 群動詞 → 基本動詞）に進めるのが最短ルートです。</p>
+            <div class="font-bold text-[#102542] text-sm mb-0.5">10問〜20問ずつの短いセットで反復</div>
+            <p class="text-slate-600">最初は<strong>「未習得」</strong>だけが抽出されます。右上の<strong>「教材・設定」</strong>から「前置詞ベスト100」や「重要動詞」を選び、1セットずつ完走を目指しましょう。</p>
           </div>
         </div>
 
         <div class="flex items-start gap-3 bg-[#F4F7FB] p-3 rounded-xl border border-[#DCE4EE]">
           <span class="w-6 h-6 rounded-full bg-[#102542] text-white font-chakra font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
           <div>
-            <div class="font-bold text-[#102542] text-sm mb-0.5">タップで裏面めくり＆音声チェック</div>
-            <p class="text-slate-600">カード本体か下の<strong>「答え・解説を見る」</strong>ボタンを押すと裏返り、意味・例文・和訳が表示されます。音声ボタンで発音も確認できます。</p>
+            <div class="font-bold text-[#102542] text-sm mb-0.5">自分のペースでめくり、裏面はじっくり確認</div>
+            <p class="text-slate-600">カードタップまたは<strong>「答え・解説を見る」</strong>で裏返ります。自動めくりタイマーは表面の反射訓練用なので、裏面では勝手に切り替わらず落ち着いて例文を読めます。</p>
           </div>
         </div>
 
@@ -367,7 +417,7 @@
           <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-chakra font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
           <div>
             <div class="font-bold text-[#102542] text-sm mb-0.5">「覚えた！」で未習得リストから卒業</div>
-            <p class="text-slate-600">裏面で<strong>「覚えた！（完了）」</strong>を押すと習得済みとして記録され、次回から出題されなくなります（全問見直したい時は右上の「すべて」を押します）。</p>
+            <p class="text-slate-600">裏面で<strong>「覚えた！（完了）」</strong>を押すと習得済みとして記録されます。セットを一周すると達成レポートが表示されます。</p>
           </div>
         </div>
       </div>
@@ -420,13 +470,16 @@
 
   <!-- スクリプト制御 -->
   <script>
-    let currentWords = [];
-    let activeDeck = [];
+    let rawDictWords = [];   // 選択した辞書全体の配列
+    let currentWords = [];   // ステージ分割後の対象配列
+    let activeDeck = [];     // 実際に画面でめくるデッキ
     let currentIndex = 0;
     let isFlipped = false;
-    let filterMode = 'review'; // デフォルトを「未習得」に設定
-    let autoTimer = null;
-    let countdownInterval = null;
+    let filterMode = 'review';
+    let frontAutoFlipTimer = null;
+    let frontCountdownInterval = null;
+    let currentStageIndex = 0;
+    const STAGE_CHUNK_SIZE = 20;
 
     const STORAGE_KEY = "toeic_mastered_words_v1";
     const HELP_SEEN_KEY = "toeic_flashcard_help_seen_v1";
@@ -438,13 +491,15 @@
 
     const fontSizes = [
       'text-2xl sm:text-3xl',
-      'text-3xl sm:text-4xl', // 標準
+      'text-3xl sm:text-4xl',
       'text-4xl sm:text-5xl'
     ];
     let currentFontIndex = parseInt(localStorage.getItem('flashcard_font_level') || '1', 10);
 
     // DOM要素
     const dictSelect = document.getElementById("dictSelect");
+    const stageSelectContainer = document.getElementById("stageSelectContainer");
+    const stageSelect = document.getElementById("stageSelect");
     const timerSelect = document.getElementById("timerSelect");
     const flashCard = document.getElementById("flashCard");
     const cardBackFace = document.getElementById("cardBackFace");
@@ -454,20 +509,20 @@
     const cardExampleEnBack = document.getElementById("cardExampleEnBack");
     const cardMeaning = document.getElementById("cardMeaning");
     const cardExampleJa = document.getElementById("cardExampleJa");
-    const timerStatusText = document.getElementById("timerStatusText");
+    const frontHintText = document.getElementById("frontHintText");
     const progressIndex = document.getElementById("progressIndex");
     const progressBarFill = document.getElementById("progressBarFill");
     const currentDictLabel = document.getElementById("currentDictLabel");
-    const cardAnswerBox = document.getElementById("cardAnswerBox");
     const cardAnswerPhrase = document.getElementById("cardAnswerPhrase");
     const unmasteredBadge = document.getElementById("unmasteredBadge");
     const frontActionBar = document.getElementById("frontActionBar");
     const backActionBar = document.getElementById("backActionBar");
     const listModal = document.getElementById("listModal");
     const helpModal = document.getElementById("helpModal");
+    const completionModal = document.getElementById("completionModal");
 
-    // 学習優先度順に配列を整理
     const ALL_DICT_FILES = [
+      { file: "words-prep-in.json", label: "【第1弾】前置詞「in」TOP10", defaultCat: "前置詞TOP10: in" },
       { file: "words-verbs.json", label: "★ 最優先：重要動詞まとめ", defaultCat: "IMPORTANT VERBS" },
       { file: "words-deck1_intransitive_100.json", label: "① 群動詞：自動詞＋前置詞", defaultCat: "群動詞① 自動詞＋前置詞" },
       { file: "words-deck2_transitive_80.json", label: "② 群動詞：他動詞＋O＋前置詞", defaultCat: "群動詞② 他動詞＋O＋前置詞" },
@@ -498,6 +553,10 @@
       if (markSeen) {
         localStorage.setItem(HELP_SEEN_KEY, "1");
       }
+    }
+
+    function getItemKey(item) {
+      return item.word || item.front || item.phrase || item.english || "";
     }
 
     async function fetchSingleDict(entry, cacheBuster) {
@@ -557,25 +616,67 @@
       const cacheBuster = '?t=' + new Date().getTime();
       try {
         let list = [];
+        let baseLabel = "";
         if (filename === "ALL") {
           const results = await Promise.all(
             ALL_DICT_FILES.map(entry => fetchSingleDict(entry, cacheBuster))
           );
           list = results.flat();
-          currentDictLabel.textContent = "全辞書結合";
+          baseLabel = "全辞書結合";
         } else {
           const entry = ALL_DICT_FILES.find(d => d.file === filename) || { file: filename, label: filename, defaultCat: "COLLOCATION" };
           list = await fetchSingleDict(entry, cacheBuster);
-          currentDictLabel.textContent = entry.label;
+          baseLabel = entry.label;
         }
 
-        currentWords = Array.isArray(list) ? list : [];
-        rebuildDeck();
+        rawDictWords = Array.isArray(list) ? list : [];
+        currentStageIndex = 0;
+        setupStages(baseLabel);
       } catch (err) {
         console.error("Dictionary load error:", err);
+        rawDictWords = [];
         currentWords = [];
         rebuildDeck();
       }
+    }
+
+    // 40語以上の辞書は自動的に20問ずつのステージに区切る
+    function setupStages(baseLabel) {
+      if (rawDictWords.length >= 40) {
+        const totalStages = Math.ceil(rawDictWords.length / STAGE_CHUNK_SIZE);
+        stageSelect.innerHTML = '';
+        for (let i = 0; i < totalStages; i++) {
+          const start = i * STAGE_CHUNK_SIZE + 1;
+          const end = Math.min((i + 1) * STAGE_CHUNK_SIZE, rawDictWords.length);
+          const opt = document.createElement('option');
+          opt.value = i;
+          opt.textContent = `Stage ${i + 1} (${start}〜${end}問目)`;
+          stageSelect.appendChild(opt);
+        }
+        stageSelect.value = currentStageIndex;
+        stageSelectContainer.classList.remove('hidden');
+        applyCurrentStage(baseLabel);
+      } else {
+        stageSelectContainer.classList.add('hidden');
+        currentWords = [...rawDictWords];
+        currentDictLabel.textContent = baseLabel;
+        rebuildDeck();
+      }
+    }
+
+    function changeStage() {
+      currentStageIndex = parseInt(stageSelect.value, 10) || 0;
+      const entry = ALL_DICT_FILES.find(d => d.file === dictSelect.value);
+      const baseLabel = entry ? entry.label : "一般ビジネス";
+      applyCurrentStage(baseLabel);
+    }
+
+    function applyCurrentStage(baseLabel) {
+      const start = currentStageIndex * STAGE_CHUNK_SIZE;
+      const end = start + STAGE_CHUNK_SIZE;
+      currentWords = rawDictWords.slice(start, end);
+      currentDictLabel.textContent = `${baseLabel} [St.${currentStageIndex + 1}]`;
+      rebuildDeck();
     }
 
     function changeDeckSize() {
@@ -605,10 +706,7 @@
       let pool = [...currentWords];
 
       if (filterMode === 'review') {
-        const unmasteredPool = pool.filter(item => {
-          const wordText = item.front || item.word || item.phrase || item.english || "";
-          return !masteredSet.has(wordText);
-        });
+        const unmasteredPool = pool.filter(item => !masteredSet.has(getItemKey(item)));
         if (unmasteredPool.length === 0 && pool.length > 0) {
           filterMode = 'all';
           syncFilterButtons();
@@ -620,7 +718,7 @@
       const sizeVal = document.getElementById('deckSizeSelect').value;
       if (sizeVal !== 'all') {
         const limit = parseInt(sizeVal, 10);
-        pool = pool.sort(() => Math.random() - 0.5).slice(0, limit);
+        pool = pool.slice(0, limit);
       }
 
       activeDeck = pool;
@@ -632,17 +730,16 @@
     function updateUnmasteredCount() {
       let unmasteredCount = 0;
       currentWords.forEach(item => {
-        const wordText = item.front || item.word || item.phrase || item.english || "";
-        if (!masteredSet.has(wordText)) unmasteredCount++;
+        if (!masteredSet.has(getItemKey(item))) unmasteredCount++;
       });
       unmasteredBadge.textContent = unmasteredCount;
     }
 
-    function clearTimer() {
-      if (autoTimer) clearTimeout(autoTimer);
-      if (countdownInterval) clearInterval(countdownInterval);
-      autoTimer = null;
-      countdownInterval = null;
+    function clearFrontTimer() {
+      if (frontAutoFlipTimer) clearTimeout(frontAutoFlipTimer);
+      if (frontCountdownInterval) clearInterval(frontCountdownInterval);
+      frontAutoFlipTimer = null;
+      frontCountdownInterval = null;
     }
 
     function syncActionBars() {
@@ -655,10 +752,33 @@
       }
     }
 
-    function loadCard(index) {
-      clearTimer();
+    // 表面表示時にタイマーが設定されていれば、カウントダウン後に自動で裏面をめくる（裏面では止まる）
+    function startFrontAutoFlipTimer() {
+      clearFrontTimer();
+      const timerSec = parseInt(timerSelect.value, 10);
+      if (!isFlipped && timerSec > 0 && activeDeck.length > 0) {
+        let remain = timerSec;
+        frontHintText.innerHTML = `<i class="fa-solid fa-stopwatch text-[#CD2D2D] mr-1"></i><span class="text-[#CD2D2D] font-bold">${remain}秒後</span> に自動で答えを表示（タップで即めくり）`;
+        frontCountdownInterval = setInterval(() => {
+          remain--;
+          if (remain > 0) {
+            frontHintText.innerHTML = `<i class="fa-solid fa-stopwatch text-[#CD2D2D] mr-1"></i><span class="text-[#CD2D2D] font-bold">${remain}秒後</span> に自動で答えを表示（タップで即めくり）`;
+          } else {
+            clearInterval(frontCountdownInterval);
+          }
+        }, 1000);
 
-      // 裏面から次のカードへ切り替える際、次の答えが一瞬見えないよう即座に表面（0度）へリセット
+        frontAutoFlipTimer = setTimeout(() => {
+          if (!isFlipped) flipCard();
+        }, timerSec * 1000);
+      } else {
+        frontHintText.innerHTML = `<i class="fa-solid fa-hand-pointer mr-1 text-slate-300"></i>カードをタップして裏面（答え）へ`;
+      }
+    }
+
+    function loadCard(index) {
+      clearFrontTimer();
+
       if (isFlipped) {
         flashCard.style.transition = 'none';
         flashCard.classList.remove('rotate-y-180');
@@ -672,7 +792,6 @@
 
       isFlipped = false;
       syncActionBars();
-      timerStatusText.textContent = "タップで表面へ戻る";
 
       if (!activeDeck || activeDeck.length === 0) {
         progressIndex.textContent = "0 / 0";
@@ -681,27 +800,28 @@
         cardWord.textContent = "対象の語彙はありません";
         cardExampleEnBack.textContent = "--";
         cardMeaning.textContent = "すべて習得済みです！";
-        cardExampleJa.textContent = "「教材・設定」から別の辞書を選んでください。";
+        cardExampleJa.textContent = "「教材・設定」から別のコースやステージを選んでください。";
         cardStatusBadge.classList.add('hidden');
+        frontHintText.textContent = "";
         return;
       }
 
       const item = activeDeck[index];
-      const wordText = item.front || item.word || item.phrase || item.english || "";
-      const answerText = item.answer || "";
+      const key = getItemKey(item);
+      const displayFront = item.front || item.word || item.phrase || item.english || "";
+      const answerText = item.answer || item.word || displayFront;
       const meanText = item.meaning || item.japanese || item.translation || "";
       const exEn = item.example || item.example_en || "";
       const exJa = item.example_ja || item.example_jp || "";
 
       cardCategoryBadge.textContent = item.category || "COLLOCATION";
-      cardWord.textContent = wordText;
+      cardWord.textContent = displayFront;
       cardExampleEnBack.textContent = exEn ? `"${exEn}"` : "(例文なし)";
       cardMeaning.textContent = meanText || "--";
       cardExampleJa.textContent = exJa || "--";
+      cardAnswerPhrase.textContent = answerText;
 
-      cardAnswerPhrase.textContent = answerText ? answerText : wordText;
-
-      const isMastered = masteredSet.has(wordText);
+      const isMastered = masteredSet.has(key);
       if (!isMastered) {
         cardStatusBadge.classList.remove('hidden');
       } else {
@@ -711,36 +831,20 @@
       progressIndex.textContent = `${index + 1} / ${activeDeck.length}`;
       const percent = Math.round(((index + 1) / activeDeck.length) * 100);
       progressBarFill.style.width = `${percent}%`;
+
+      startFrontAutoFlipTimer();
     }
 
     function flipCard() {
       if (activeDeck.length === 0) return;
+      clearFrontTimer();
       cardBackFace.classList.remove('invisible');
       isFlipped = !isFlipped;
       flashCard.classList.toggle('rotate-y-180', isFlipped);
       syncActionBars();
 
-      clearTimer();
-
-      const timerSec = parseInt(timerSelect.value, 10);
-      if (isFlipped && timerSec > 0) {
-        let remain = timerSec;
-        timerStatusText.innerHTML = `<span class="text-[#CD2D2D] font-bold">${remain}秒後</span> に自動送り`;
-        
-        countdownInterval = setInterval(() => {
-          remain--;
-          if (remain > 0) {
-            timerStatusText.innerHTML = `<span class="text-[#CD2D2D] font-bold">${remain}秒後</span> に自動送り`;
-          } else {
-            clearInterval(countdownInterval);
-          }
-        }, 1000);
-
-        autoTimer = setTimeout(() => {
-          nextCard();
-        }, timerSec * 1000);
-      } else {
-        timerStatusText.textContent = "タップで表面へ戻る";
+      if (!isFlipped) {
+        startFrontAutoFlipTimer();
       }
     }
 
@@ -752,28 +856,104 @@
 
     function nextCard() {
       if (activeDeck.length === 0) return;
-      currentIndex = (currentIndex < activeDeck.length - 1) ? currentIndex + 1 : 0;
+      if (currentIndex >= activeDeck.length - 1) {
+        openCompletionModal();
+        return;
+      }
+      currentIndex++;
       loadCard(currentIndex);
     }
 
     function handleGrade(isMastered) {
       if (activeDeck.length === 0) return;
       const currentItem = activeDeck[currentIndex];
-      const wordText = currentItem.front || currentItem.word || currentItem.phrase || currentItem.english || "";
+      const key = getItemKey(currentItem);
 
       if (isMastered) {
-        masteredSet.add(wordText);
+        masteredSet.add(key);
       } else {
-        masteredSet.delete(wordText);
+        masteredSet.delete(key);
       }
       saveMastered();
       updateUnmasteredCount();
 
-      if (filterMode === 'review' && isMastered) {
-        rebuildDeck();
-      } else {
-        nextCard();
+      // 最終問題に到達したら完走モーダルを表示
+      if (currentIndex >= activeDeck.length - 1) {
+        openCompletionModal();
+        return;
       }
+
+      if (filterMode === 'review' && isMastered) {
+        // 未習得フィルタ中はリストが1つ縮むため同じindexで次の問題を表示
+        activeDeck.splice(currentIndex, 1);
+        if (activeDeck.length === 0) {
+          openCompletionModal();
+        } else {
+          if (currentIndex >= activeDeck.length) currentIndex = 0;
+          loadCard(currentIndex);
+        }
+      } else {
+        currentIndex++;
+        loadCard(currentIndex);
+      }
+    }
+
+    // 🎉 完走モーダル制御
+    function openCompletionModal() {
+      clearFrontTimer();
+      let remainInScope = 0;
+      currentWords.forEach(item => {
+        if (!masteredSet.has(getItemKey(item))) remainInScope++;
+      });
+
+      document.getElementById('compTotalCount').textContent = `${currentWords.length} 語`;
+      document.getElementById('compRemainCount').textContent = `${remainInScope} 語`;
+
+      const retryBtn = document.getElementById('btnCompRetryUnmastered');
+      const retryLabel = document.getElementById('btnCompRetryLabel');
+      const nextLabel = document.getElementById('btnCompNextLabel');
+
+      if (remainInScope > 0) {
+        retryBtn.classList.remove('hidden');
+        retryLabel.textContent = `未習得の ${remainInScope} 語だけを復習する`;
+        document.getElementById('completionSummaryText').textContent = `お疲れさまでした！あと ${remainInScope} 語を「覚えた！」にするとこの範囲は完全制覇です。`;
+      } else {
+        retryBtn.classList.add('hidden');
+        document.getElementById('completionSummaryText').textContent = `素晴らしいです！この範囲のフレーズをすべて習得済みにしました。`;
+      }
+
+      // 次のステージまたは次の辞書があるか判定
+      if (!stageSelectContainer.classList.contains('hidden') && currentStageIndex + 1 < stageSelect.options.length) {
+        nextLabel.textContent = `次のステージ（Stage ${currentStageIndex + 2}）へ進む`;
+      } else {
+        nextLabel.textContent = `もう一度このセットを最初から解く`;
+      }
+
+      completionModal.classList.remove('hidden');
+    }
+
+    function retryUnmasteredFromComplete() {
+      completionModal.classList.add('hidden');
+      filterMode = 'review';
+      syncFilterButtons();
+      rebuildDeck();
+    }
+
+    function proceedNextFromComplete() {
+      completionModal.classList.add('hidden');
+      if (!stageSelectContainer.classList.contains('hidden') && currentStageIndex + 1 < stageSelect.options.length) {
+        stageSelect.value = currentStageIndex + 1;
+        changeStage();
+      } else {
+        filterMode = 'all';
+        syncFilterButtons();
+        rebuildDeck();
+      }
+    }
+
+    function openListFromComplete() {
+      completionModal.classList.add('hidden');
+      openListModal();
     }
 
     function adjustFontSize(delta) {
@@ -800,7 +980,7 @@
         if (isFlipped || forceAnswer) {
           textToRead = currentItem.example || currentItem.answer;
         } else {
-          textToRead = (currentItem.front || "").replace(/\(\s*\)/g, "...");
+          textToRead = (currentItem.front || "").replace(/\[.*?\]/g, "").replace(/\(\s*\)/g, "...").trim();
         }
       } else {
         textToRead = (isFlipped || forceAnswer)
@@ -870,10 +1050,11 @@
       }
 
       items.forEach((item) => {
-        const wordText = item.front || item.word || item.phrase || item.english || "";
+        const key = getItemKey(item);
+        const wordText = item.word || item.front || item.phrase || item.english || "";
         const meanText = item.meaning || item.japanese || "";
         const exEn = item.example || item.example_en || "";
-        const isMastered = masteredSet.has(wordText);
+        const isMastered = masteredSet.has(key);
 
         const row = document.createElement('div');
         row.className = 'p-3 rounded-xl bg-[#F4F7FB] border border-[#DCE4EE] space-y-1.5 hover:border-[#102542] transition cursor-pointer';
@@ -884,7 +1065,7 @@
             </span>
             ${isMastered ? '<span class="text-[9px] px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 border border-emerald-300 font-bold">習得済</span>' : '<span class="text-[9px] px-1.5 py-0.2 rounded bg-red-50 text-[#CD2D2D] border border-red-200 font-bold">未習得</span>'}
           </div>
-          <div class="text-sm font-bold text-[#102542]">${wordText} ${item.answer ? `<span class="ml-1.5 text-[11px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">${item.answer}</span>` : ''}</div>
+          <div class="text-sm font-bold text-[#102542]">${wordText}</div>
           <div class="text-xs font-bold text-[#CD2D2D]">${meanText}</div>
           ${exEn ? `<div class="text-[11px] text-slate-600 bg-white p-2 rounded-lg border border-[#DCE4EE] italic font-semibold">${exEn}</div>` : ''}
         `;
@@ -893,7 +1074,7 @@
           syncFilterButtons();
           document.getElementById('deckSizeSelect').value = 'all';
           rebuildDeck();
-          const matchIndex = activeDeck.findIndex(it => (it.front || it.word || it.phrase || it.english) === wordText);
+          const matchIndex = activeDeck.findIndex(it => getItemKey(it) === key);
           if (matchIndex !== -1) {
             currentIndex = matchIndex;
             loadCard(currentIndex);
@@ -910,14 +1091,18 @@
       toggleSettingsDrawer();
     });
     timerSelect.addEventListener("change", () => {
-      clearTimer();
-      if (isFlipped) flipCard();
+      clearFrontTimer();
+      if (!isFlipped) startFrontAutoFlipTimer();
     });
     document.getElementById("btnOpenList").addEventListener("click", openListModal);
     document.getElementById("btnCloseList").addEventListener("click", closeListModal);
 
     // PCキーボードショートカット
     document.addEventListener('keydown', (e) => {
+      if (!completionModal.classList.contains('hidden')) {
+        if (e.code === 'Escape') { e.preventDefault(); completionModal.classList.add('hidden'); }
+        return;
+      }
       if (!helpModal.classList.contains('hidden')) {
         if (e.code === 'Escape' || e.code === 'Space') { e.preventDefault(); closeHelpModal(true); }
         return;

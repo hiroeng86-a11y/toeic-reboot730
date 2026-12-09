@@ -1,0 +1,92 @@
+[
+  {
+    "front": "in (   )  [事前に・前もって]",
+    "answer": "in advance",
+    "word": "in advance",
+    "meaning": "事前に・前もって",
+    "example": "Please confirm your hotel reservation at least three days in advance.",
+    "example_ja": "少なくとも3日前までにホテルの予約を確認してください。",
+    "category": "前置詞TOP10: in (1位)"
+  },
+  {
+    "front": "in (   )  [詳細に・詳しく]",
+    "answer": "in detail",
+    "word": "in detail",
+    "meaning": "詳細に・詳しく",
+    "example": "The plant manager explained the new safety policy in detail.",
+    "example_ja": "工場長は新しい安全方針について詳しく説明しました。",
+    "category": "前置詞TOP10: in (2位)"
+  },
+  {
+    "front": "in (   ) of  [〜を担当して・責任者で]",
+    "answer": "in charge of",
+    "word": "in charge of",
+    "meaning": "〜を担当して・責任者で",
+    "example": "Ms. Sato is currently in charge of overseas customer relations.",
+    "example_ja": "佐藤さんは現在、海外の顧客対応を担当しています。",
+    "category": "前置詞TOP10: in (3位)"
+  },
+  {
+    "front": "in (   )  [在庫があって]",
+    "answer": "in stock",
+    "word": "in stock",
+    "meaning": "在庫があって",
+    "example": "All standard packaging materials are currently in stock at the warehouse.",
+    "example_ja": "標準的な包装資材はすべて現在倉庫に在庫があります。",
+    "category": "前置詞TOP10: in (4位)"
+  },
+  {
+    "front": "in (   )  [直接・対面で]",
+    "answer": "in person",
+    "word": "in person",
+    "meaning": "直接・対面で",
+    "example": "Job applicants must submit their identification documents in person.",
+    "example_ja": "求職者は本人確認書類を直接持参して提出しなければなりません。",
+    "category": "前置詞TOP10: in (5位)"
+  },
+  {
+    "front": "in (   ) to  [〜に加えて]",
+    "answer": "in addition to",
+    "word": "in addition to",
+    "meaning": "〜に加えて",
+    "example": "In addition to a performance bonus, employees receive extra paid leave.",
+    "example_ja": "業績賞与に加えて、従業員は追加の有給休暇を受け取れます。",
+    "category": "前置詞TOP10: in (6位)"
+  },
+  {
+    "front": "in (   )  [有効で・実施されて]",
+    "answer": "in effect",
+    "word": "in effect",
+    "meaning": "有効で・実施されて",
+    "example": "The revised shipping rates are now in effect for all domestic orders.",
+    "example_ja": "改定された配送料金は現在、すべての国内注文に適用されています。",
+    "category": "前置詞TOP10: in (7位)"
+  },
+  {
+    "front": "in (   )  [特に]",
+    "answer": "in particular",
+    "word": "in particular",
+    "meaning": "特に",
+    "example": "We discussed several logistics issues, in particular cold-chain delays.",
+    "example_ja": "私たちはいくつかの物流課題、特に冷蔵輸送の遅延について議論しました。",
+    "category": "前置詞TOP10: in (8位)"
+  },
+  {
+    "front": "in (   ) for  [〜のお返しに・引き換えに]",
+    "answer": "in return for",
+    "word": "in return for",
+    "meaning": "〜のお返しに・引き換えに",
+    "example": "Customers receive a discount voucher in return for completing the survey.",
+    "example_ja": "アンケートに回答いただいたお返しに、お客様へ割引券を進呈します。",
+    "category": "前置詞TOP10: in (9位)"
+  },
+  {
+    "front": "in (   )  [進行中で]",
+    "answer": "in progress",
+    "word": "in progress",
+    "meaning": "進行中で",
+    "example": "Renovation work on the main inspection line is currently in progress.",
+    "example_ja": "メイン検査ラインの改修工事は現在進行中です。",
+    "category": "前置詞TOP10: in (10位)"
+  }
+]
