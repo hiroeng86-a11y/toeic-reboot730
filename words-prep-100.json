@@ -1,0 +1,902 @@
+[
+  {
+    "front": "in (   )  [事前に・前もって]",
+    "answer": "in advance",
+    "word": "in advance",
+    "meaning": "事前に・前もって",
+    "example": "Please confirm your hotel reservation at least three days in advance.",
+    "example_ja": "少なくとも3日前までにホテルの予約を確認してください。",
+    "category": "1位：in ＋ 名詞 (1位)"
+  },
+  {
+    "front": "in (   )  [詳細に・詳しく]",
+    "answer": "in detail",
+    "word": "in detail",
+    "meaning": "詳細に・詳しく",
+    "example": "The plant manager explained the new safety policy in detail.",
+    "example_ja": "工場長は新しい安全方針について詳しく説明しました。",
+    "category": "1位：in ＋ 名詞 (2位)"
+  },
+  {
+    "front": "in (   ) of  [〜を担当して]",
+    "answer": "in charge of",
+    "word": "in charge of",
+    "meaning": "〜を担当して・責任者で",
+    "example": "Ms. Sato is currently in charge of overseas customer relations.",
+    "example_ja": "佐藤さんは現在、海外の顧客対応を担当しています。",
+    "category": "1位：in ＋ 名詞 (3位)"
+  },
+  {
+    "front": "in (   )  [在庫があって]",
+    "answer": "in stock",
+    "word": "in stock",
+    "meaning": "在庫があって",
+    "example": "All standard packaging materials are currently in stock at the warehouse.",
+    "example_ja": "標準的な包装資材はすべて現在倉庫に在庫があります。",
+    "category": "1位：in ＋ 名詞 (4位)"
+  },
+  {
+    "front": "in (   )  [直接・対面で]",
+    "answer": "in person",
+    "word": "in person",
+    "meaning": "直接・対面で",
+    "example": "Job applicants must submit their identification documents in person.",
+    "example_ja": "求職者は本人確認書類を直接持参して提出しなければなりません。",
+    "category": "1位：in ＋ 名詞 (5位)"
+  },
+  {
+    "front": "in (   ) to  [〜に加えて]",
+    "answer": "in addition to",
+    "word": "in addition to",
+    "meaning": "〜に加えて",
+    "example": "In addition to a performance bonus, employees receive extra paid leave.",
+    "example_ja": "業績賞与に加えて、従業員は追加の有給休暇を受け取れます。",
+    "category": "1位：in ＋ 名詞 (6位)"
+  },
+  {
+    "front": "in (   )  [有効で・実施されて]",
+    "answer": "in effect",
+    "word": "in effect",
+    "meaning": "有効で・実施されて",
+    "example": "The revised shipping rates are now in effect for all domestic orders.",
+    "example_ja": "改定された配送料金は現在、すべての国内注文に適用されています。",
+    "category": "1位：in ＋ 名詞 (7位)"
+  },
+  {
+    "front": "in (   )  [特に]",
+    "answer": "in particular",
+    "word": "in particular",
+    "meaning": "特に",
+    "example": "We discussed several logistics issues, in particular cold-chain delays.",
+    "example_ja": "私たちはいくつかの物流課題、特に冷蔵輸送の遅延について議論しました。",
+    "category": "1位：in ＋ 名詞 (8位)"
+  },
+  {
+    "front": "in (   ) for  [〜のお返しに]",
+    "answer": "in return for",
+    "word": "in return for",
+    "meaning": "〜のお返しに・引き換えに",
+    "example": "Customers receive a discount voucher in return for completing the survey.",
+    "example_ja": "アンケートに回答いただいたお返しに、お客様へ割引券を進呈します。",
+    "category": "1位：in ＋ 名詞 (9位)"
+  },
+  {
+    "front": "in (   )  [進行中で]",
+    "answer": "in progress",
+    "word": "in progress",
+    "meaning": "進行中で",
+    "example": "Renovation work on the main inspection line is currently in progress.",
+    "example_ja": "メイン検査ラインの改修工事は現在進行中です。",
+    "category": "1位：in ＋ 名詞 (10位)"
+  },
+  {
+    "front": "on (   ) of  [〜を代表して]",
+    "answer": "on behalf of",
+    "word": "on behalf of",
+    "meaning": "〜を代表して",
+    "example": "I am writing on behalf of the entire quality assurance department.",
+    "example_ja": "品質保証部門全体を代表してメールをお送りしております。",
+    "category": "2位：on ＋ 名詞 (1位)"
+  },
+  {
+    "front": "on (   )  [予定通りに]",
+    "answer": "on schedule",
+    "word": "on schedule",
+    "meaning": "予定通りに",
+    "example": "Despite heavy rain, the construction project remains right on schedule.",
+    "example_ja": "大雨にもかかわらず、建設プロジェクトは予定通り順調に進んでいます。",
+    "category": "2位：on ＋ 名詞 (2位)"
+  },
+  {
+    "front": "on (   )  [特売中で・販売されて]",
+    "answer": "on sale",
+    "word": "on sale",
+    "meaning": "特売中で・販売されて",
+    "example": "Our new organic product line will go on sale starting next Monday.",
+    "example_ja": "当社の新しいオーガニック製品ラインは来週月曜日から発売されます。",
+    "category": "2位：on ＋ 名詞 (3位)"
+  },
+  {
+    "front": "on (   )  [要望に応じて]",
+    "answer": "on request",
+    "word": "on request",
+    "meaning": "要望に応じて・請求次第",
+    "example": "Detailed nutritional specifications are available from our office on request.",
+    "example_ja": "詳細な栄養成分仕様書はご要望に応じて当社オフィスより提供可能です。",
+    "category": "2位：on ＋ 名詞 (4位)"
+  },
+  {
+    "front": "on (   )  [勤務中で・当番で]",
+    "answer": "on duty",
+    "word": "on duty",
+    "meaning": "勤務中で・当番で",
+    "example": "At least two certified technicians must be on duty during night shifts.",
+    "example_ja": "夜勤帯には少なくとも2名の認定技術者が勤務している必要があります。",
+    "category": "2位：on ＋ 名詞 (5位)"
+  },
+  {
+    "front": "on (   )  [平均して]",
+    "answer": "on average",
+    "word": "on average",
+    "meaning": "平均して",
+    "example": "The automated packaging line processes five thousand units on average per hour.",
+    "example_ja": "自動包装ラインは1時間あたり平均5,000ユニットを処理します。",
+    "category": "2位：on ＋ 名詞 (6位)"
+  },
+  {
+    "front": "on (   )  [時間通りに]",
+    "answer": "on time",
+    "word": "on time",
+    "meaning": "時間通りに",
+    "example": "All morning commuter shuttle buses arrived at the plant gates on time.",
+    "example_ja": "朝の通勤シャトルバスはすべて定刻通りに工場の正門に到着しました。",
+    "category": "2位：on ＋ 名詞 (7位)"
+  },
+  {
+    "front": "on (   )  [わざと・故意に]",
+    "answer": "on purpose",
+    "word": "on purpose",
+    "meaning": "わざと・故意に",
+    "example": "The sensor alarm was triggered on purpose to test emergency protocols.",
+    "example_ja": "緊急時の対応手順をテストするため、センサーアラームが意図的に作動させられました。",
+    "category": "2位：on ＋ 名詞 (8位)"
+  },
+  {
+    "front": "on (   )  [展示されて]",
+    "answer": "on display",
+    "word": "on display",
+    "meaning": "展示されて",
+    "example": "Award-winning regional ceramics are currently on display in the main lobby.",
+    "example_ja": "受賞歴のある地元の陶磁器が現在メインロビーに展示されています。",
+    "category": "2位：on ＋ 名詞 (9位)"
+  },
+  {
+    "front": "on (   )  [乗船・搭乗して／参加して]",
+    "answer": "on board",
+    "word": "on board",
+    "meaning": "乗船・搭乗して／チームに加わって",
+    "example": "We are delighted to welcome a seasoned logistics expert on board.",
+    "example_ja": "経験豊富な物流の専門家をチームに迎えることができ大変嬉しく思います。",
+    "category": "2位：on ＋ 名詞 (10位)"
+  },
+  {
+    "front": "at a (   )  [割引価格で]",
+    "answer": "at a discount",
+    "word": "at a discount",
+    "meaning": "割引価格で",
+    "example": "Corporate members can purchase bulk office supplies at a discount.",
+    "example_ja": "法人会員は大量の事務用品を割引価格で購入することができます。",
+    "category": "3位：at ＋ 名詞 (1位)"
+  },
+  {
+    "front": "at no extra (   )  [追加料金なしで]",
+    "answer": "at no extra charge",
+    "word": "at no extra charge",
+    "meaning": "追加料金なしで",
+    "example": "Express delivery is included at no extra charge for orders over fifty dollars.",
+    "example_ja": "50ドル以上のご注文には、追加料金なしで速達配送が含まれます。",
+    "category": "3位：at ＋ 名詞 (2位)"
+  },
+  {
+    "front": "at (   )  [少なくとも]",
+    "answer": "at least",
+    "word": "at least",
+    "meaning": "少なくとも",
+    "example": "Please submit your travel expense receipts at least five days before payday.",
+    "example_ja": "給料日の少なくとも5日前までに出張経費の領収書を提出してください。",
+    "category": "3位：at ＋ 名詞 (3位)"
+  },
+  {
+    "front": "at the (   )  [遅くとも]",
+    "answer": "at the latest",
+    "word": "at the latest",
+    "meaning": "遅くとも",
+    "example": "All applicants will be notified of the interview results by Friday at the latest.",
+    "example_ja": "すべての応募者には遅くとも金曜日までに面接結果が通知されます。",
+    "category": "3位：at ＋ 名詞 (4位)"
+  },
+  {
+    "front": "at full (   )  [フル稼働で・満員で]",
+    "answer": "at full capacity",
+    "word": "at full capacity",
+    "meaning": "フル稼働で・満員で",
+    "example": "The cold storage facility is currently operating at full capacity.",
+    "example_ja": "その冷蔵保管施設は現在フル稼働で操業しています。",
+    "category": "3位：at ＋ 名詞 (5位)"
+  },
+  {
+    "front": "at (   )  [最初は]",
+    "answer": "at first",
+    "word": "at first",
+    "meaning": "最初は",
+    "example": "At first, the new inventory software seemed complicated to use.",
+    "example_ja": "最初は、新しい在庫管理ソフトの操作が複雑に思えました。",
+    "category": "3位：at ＋ 名詞 (6位)"
+  },
+  {
+    "front": "at (   )  [すぐに・同時に]",
+    "answer": "at once",
+    "word": "at once",
+    "meaning": "すぐに・同時に",
+    "example": "When the warning light flashes, operators must stop the machine at once.",
+    "example_ja": "警告灯が点滅したら、オペレーターは直ちに機械を停止しなければなりません。",
+    "category": "3位：at ＋ 名詞 (7位)"
+  },
+  {
+    "front": "at (   )  [無作為に]",
+    "answer": "at random",
+    "word": "at random",
+    "meaning": "無作為に",
+    "example": "Quality inspectors select twenty packages at random from each batch.",
+    "example_ja": "品質検査官は各バッチから無作為に20個のパッケージを抽出します。",
+    "category": "3位：at ＋ 名詞 (8位)"
+  },
+  {
+    "front": "at (   )  [危険にさらされて]",
+    "answer": "at risk",
+    "word": "at risk",
+    "meaning": "危険にさらされて",
+    "example": "Without proper refrigeration, perishable goods are at risk of spoiling.",
+    "example_ja": "適切な冷蔵管理がなければ、生鮮食品は傷む危険にさらされます。",
+    "category": "3位：at ＋ 名詞 (9位)"
+  },
+  {
+    "front": "at a (   )  [一目で]",
+    "answer": "at a glance",
+    "word": "at a glance",
+    "meaning": "一目で",
+    "example": "The updated dashboard lets supervisors check line efficiency at a glance.",
+    "example_ja": "更新されたダッシュボードにより、監督者は一目でライン効率を確認できます。",
+    "category": "3位：at ＋ 名詞 (10位)"
+  },
+  {
+    "front": "(   ) to  [〜の前に]",
+    "answer": "prior to",
+    "word": "prior to",
+    "meaning": "〜の前に",
+    "example": "All visitors must sign in at the reception desk prior to entering the plant.",
+    "example_ja": "すべての来訪者は工場に入る前に受付で署名しなければなりません。",
+    "category": "4位：前置詞の to ＋ 名詞・動名詞 (1位)"
+  },
+  {
+    "front": "(   ) to  [〜が原因で・〜のため]",
+    "answer": "due to",
+    "word": "due to",
+    "meaning": "〜が原因で・〜のため",
+    "example": "The morning shipment was delayed due to severe highway congestion.",
+    "example_ja": "高速道路の激しい渋滞のため、午前の出荷が遅れました。",
+    "category": "4位：前置詞の to ＋ 名詞・動名詞 (2位)"
+  },
+  {
+    "front": "(   ) to  [〜によれば]",
+    "answer": "according to",
+    "word": "according to",
+    "meaning": "〜によれば",
+    "example": "According to the latest sales report, domestic demand grew by twelve percent.",
+    "example_ja": "最新の売上報告書によると、国内需要は12パーセント増加しました。",
+    "category": "4位：前置詞の to ＋ 名詞・動名詞 (3位)"
+  },
+  {
+    "front": "(   ) to  [〜の対象となる・〜を条件として]",
+    "answer": "subject to",
+    "word": "subject to",
+    "meaning": "〜の対象となる・〜次第で",
+    "example": "Outdoor promotional events are subject to cancellation in heavy rain.",
+    "example_ja": "屋外のプロモーションイベントは大雨の場合、中止となることがあります。",
+    "category": "4位：前置詞の to ＋ 名詞・動名詞 (4位)"
+  },
+  {
+    "front": "(   ) to  [〜に専念して・特化して]",
+    "answer": "dedicated to",
+    "word": "dedicated to",
+    "meaning": "〜に専念して・特化して",
+    "example": "Our research team is dedicated to developing eco-friendly food packaging.",
+    "example_ja": "当社の研究チームは環境に優しい食品パッケージの開発に専念しています。",
+    "category": "4位：前置詞の to ＋ 名詞・動名詞 (5位)"
+  },
+  {
+    "front": "(   ) to  [〜に慣れて]",
+    "answer": "accustomed to",
+    "word": "accustomed to",
+    "meaning": "〜に慣れて",
+    "example": "New technicians quickly became accustomed to the automated control panel.",
+    "example_ja": "新人技術者たちはすぐに自動操作パネルに慣れました。",
+    "category": "4位：前置詞の to ＋ 名詞・動名詞 (6位)"
+  },
+  {
+    "front": "(   ) to  [〜に反対する]",
+    "answer": "object to",
+    "word": "object to",
+    "meaning": "〜に反対する",
+    "example": "Several board members objected to raising retail prices this quarter.",
+    "example_ja": "数名の取締役が今四半期の小売価格引き上げに反対しました。",
+    "category": "4位：前置詞の to ＋ 名詞・動名詞 (7位)"
+  },
+  {
+    "front": "look (   ) to  [〜を楽しみに待つ]",
+    "answer": "look forward to",
+    "word": "look forward to",
+    "meaning": "〜を楽しみに待つ",
+    "example": "We look forward to welcoming you to our annual trade exhibition.",
+    "example_ja": "年次展示会へお越しいただけるのを心より楽しみにしております。",
+    "category": "4位：前置詞の to ＋ 名詞・動名詞 (8位)"
+  },
+  {
+    "front": "(   ) to  [〜に貢献する・一因となる]",
+    "answer": "contribute to",
+    "word": "contribute to",
+    "meaning": "〜に貢献する・一因となる",
+    "example": "Streamlined workflows contributed to reducing overtime hours significantly.",
+    "example_ja": "業務フローの効率化が、残業時間の大幅な削減に貢献しました。",
+    "category": "4位：前置詞の to ＋ 名詞・動名詞 (9位)"
+  },
+  {
+    "front": "(   ) to  [〜に隣接して]",
+    "answer": "adjacent to",
+    "word": "adjacent to",
+    "meaning": "〜に隣接して",
+    "example": "The new employee parking lot is located adjacent to the main warehouse.",
+    "example_ja": "新しい従業員用駐車場はメイン倉庫に隣接しています。",
+    "category": "4位：前置詞の to ＋ 名詞・動名詞 (10位)"
+  },
+  {
+    "front": "for a limited (   )  [期間限定で]",
+    "answer": "for a limited time",
+    "word": "for a limited time",
+    "meaning": "期間限定で",
+    "example": "Seasonal gift sets are available online for a limited time only.",
+    "example_ja": "季節限定のギフトセットは期間限定でオンラインにて販売中です。",
+    "category": "5位：for ＋ 名詞 (1位)"
+  },
+  {
+    "front": "for (   )  [無料で]",
+    "answer": "for free",
+    "word": "for free",
+    "meaning": "無料で",
+    "example": "Registered newsletter subscribers can download the recipe guide for free.",
+    "example_ja": "ニュースレター登録者はレシピガイドを無料でダウンロードできます。",
+    "category": "5位：for ＋ 名詞 (2位)"
+  },
+  {
+    "front": "for (   )  [詳細については]",
+    "answer": "for details",
+    "word": "for details",
+    "meaning": "詳細については",
+    "example": "Please visit our official website or contact support for details.",
+    "example_ja": "詳細については公式ウェブサイトをご覧いただくかサポートまでご連絡ください。",
+    "category": "5位：for ＋ 名詞 (3位)"
+  },
+  {
+    "front": "for (   )  [例えば]",
+    "answer": "for instance",
+    "word": "for instance",
+    "meaning": "例えば",
+    "example": "Many factors affect shelf life, for instance, humidity and storage temperature.",
+    "example_ja": "賞味期限には多くの要因が影響します。例えば湿度や保管温度などです。",
+    "category": "5位：for ＋ 名詞 (4位)"
+  },
+  {
+    "front": "for (   )  [売りに出されて]",
+    "answer": "for sale",
+    "word": "for sale",
+    "meaning": "売りに出されて",
+    "example": "The commercial property near the expressway interchange is now for sale.",
+    "example_ja": "高速道路のインターチェンジ近くの商業物件が現在売りに出されています。",
+    "category": "5位：for ＋ 名詞 (5位)"
+  },
+  {
+    "front": "for the (   ) of  [〜の便宜のために]",
+    "answer": "for the convenience of",
+    "word": "for the convenience of",
+    "meaning": "〜の便宜のために",
+    "example": "Extended evening hours were introduced for the convenience of commuters.",
+    "example_ja": "通勤客の利便性のために夜間の営業時間が延長されました。",
+    "category": "5位：for ＋ 名詞 (6位)"
+  },
+  {
+    "front": "for (   )  [参考のために]",
+    "answer": "for reference",
+    "word": "for reference",
+    "meaning": "参考のために",
+    "example": "A copy of the previous audit checklist is attached for reference.",
+    "example_ja": "参考のために前回の監査チェックリストの写しを添付しています。",
+    "category": "5位：for ＋ 名詞 (7位)"
+  },
+  {
+    "front": "for a (   )  [しばらくの間]",
+    "answer": "for a while",
+    "word": "for a while",
+    "meaning": "しばらくの間",
+    "example": "The packaging line will be paused for a while for routine calibration.",
+    "example_ja": "定期的な校正のため、包装ラインはしばらくの間一時停止します。",
+    "category": "5位：for ＋ 名詞 (8位)"
+  },
+  {
+    "front": "for (   )  [確かに・間違いなく]",
+    "answer": "for sure",
+    "word": "for sure",
+    "meaning": "確かに・間違いなく",
+    "example": "We will know for sure whether the supplier can meet the deadline tomorrow.",
+    "example_ja": "サプライヤーが締め切りに間に合うかどうかは明日確実に分かります。",
+    "category": "5位：for ＋ 名詞 (9位)"
+  },
+  {
+    "front": "for the (   ) being  [当分の間]",
+    "answer": "for the time being",
+    "word": "for the time being",
+    "meaning": "当分の間",
+    "example": "For the time being, all team meetings will be held online.",
+    "example_ja": "当分の間、すべてのチーム会議はオンラインで開催されます。",
+    "category": "5位：for ＋ 名詞 (10位)"
+  },
+  {
+    "front": "by (   )  [間違って・誤って]",
+    "answer": "by mistake",
+    "word": "by mistake",
+    "meaning": "間違って・誤って",
+    "example": "The shipping clerk sent the invoice to the wrong address by mistake.",
+    "example_ja": "出荷担当者が誤って別の住所に請求書を送付してしまいました。",
+    "category": "6位：by ＋ 名詞 (1位)"
+  },
+  {
+    "front": "by (   )  [電話で]",
+    "answer": "by phone",
+    "word": "by phone",
+    "meaning": "電話で",
+    "example": "Customers may modify their delivery schedule online or by phone.",
+    "example_ja": "お客様はオンラインまたは電話で配送スケジュールを変更できます。",
+    "category": "6位：by ＋ 名詞 (2位)"
+  },
+  {
+    "front": "by (   )  [はるかに・断トツで]",
+    "answer": "by far",
+    "word": "by far",
+    "meaning": "はるかに・断トツで",
+    "example": "This model is by far the most energy-efficient machine in our plant.",
+    "example_ja": "このモデルは当工場の中で断トツに省エネ性能が高い機械です。",
+    "category": "6位：by ＋ 名詞 (3位)"
+  },
+  {
+    "front": "by the (   ) of  [〜の終わりまでに]",
+    "answer": "by the end of",
+    "word": "by the end of",
+    "meaning": "〜の終わりまでに",
+    "example": "All department heads must submit their budget proposals by the end of May.",
+    "example_ja": "すべての部門長は5月末までに予算案を提出しなければなりません。",
+    "category": "6位：by ＋ 名詞 (4位)"
+  },
+  {
+    "front": "by (   )  [手で・手作業で]",
+    "answer": "by hand",
+    "word": "by hand",
+    "meaning": "手で・手作業で",
+    "example": "Delicate artisan ceramics are carefully glazed and inspected by hand.",
+    "example_ja": "繊細な職人の陶磁器は手作業で丁寧に釉薬が塗られ検査されます。",
+    "category": "6位：by ＋ 名詞 (5位)"
+  },
+  {
+    "front": "by (   )  [偶然に]",
+    "answer": "by chance",
+    "word": "by chance",
+    "meaning": "偶然に",
+    "example": "I met our former regional distributor by chance at the airport lounge.",
+    "example_ja": "空港のラウンジで以前の地域販売代理店の担当者に偶然会いました。",
+    "category": "6位：by ＋ 名詞 (6位)"
+  },
+  {
+    "front": "by credit (   )  [クレジットカードで]",
+    "answer": "by credit card",
+    "word": "by credit card",
+    "meaning": "クレジットカードで",
+    "example": "All payments at the factory outlet store can be made by credit card.",
+    "example_ja": "工場直売所でのすべてのお支払いはクレジットカードをご利用いただけます。",
+    "category": "6位：by ＋ 名詞 (7位)"
+  },
+  {
+    "front": "by (   )  [予約制で]",
+    "answer": "by appointment",
+    "word": "by appointment",
+    "meaning": "予約制で",
+    "example": "Private tours of the research laboratory are available by appointment only.",
+    "example_ja": "研究所の個別見学は完全予約制となっております。",
+    "category": "6位：by ＋ 名詞 (8位)"
+  },
+  {
+    "front": "by (   ) of  [〜の手段によって]",
+    "answer": "by means of",
+    "word": "by means of",
+    "meaning": "〜の手段によって",
+    "example": "The two warehouses are connected by means of a covered conveyor bridge.",
+    "example_ja": "2つの倉庫は屋根付きのコンベア連絡橋によって結ばれています。",
+    "category": "6位：by ＋ 名詞 (9位)"
+  },
+  {
+    "front": "by (   )  [法律によって]",
+    "answer": "by law",
+    "word": "by law",
+    "meaning": "法律によって",
+    "example": "Food manufacturers are required by law to list all major allergens clearly.",
+    "example_ja": "食品メーカーは法律により主要なアレルゲンをすべて明記することが義務付けられています。",
+    "category": "6位：by ＋ 名詞 (10位)"
+  },
+  {
+    "front": "with (   ) to  [〜に関して]",
+    "answer": "with regard to",
+    "word": "with regard to",
+    "meaning": "〜に関して",
+    "example": "I am writing with regard to your recent inquiry about wholesale pricing.",
+    "example_ja": "卸売価格に関する先日のお問い合わせの件でご連絡いたしました。",
+    "category": "7位：with ＋ 名詞 (1位)"
+  },
+  {
+    "front": "with (   )  [容易に・簡単に]",
+    "answer": "with ease",
+    "word": "with ease",
+    "meaning": "容易に・簡単に",
+    "example": "The upgraded sorting machine handles over two hundred boxes per minute with ease.",
+    "example_ja": "アップグレードされた仕分け機は毎分200箱以上を容易に処理します。",
+    "category": "7位：with ＋ 名詞 (2位)"
+  },
+  {
+    "front": "with (   )  [注意して・慎重に]",
+    "answer": "with caution",
+    "word": "with caution",
+    "meaning": "注意して・慎重に",
+    "example": "Operators must handle high-temperature steam valves with extreme caution.",
+    "example_ja": "オペレーターは高温の蒸気バルブを細心の注意を払って扱わなければなりません。",
+    "category": "7位：with ＋ 名詞 (3位)"
+  },
+  {
+    "front": "with the (   ) of  [〜を除いて]",
+    "answer": "with the exception of",
+    "word": "with the exception of",
+    "meaning": "〜を除いて",
+    "example": "All offices will be closed on Monday, with the exception of customer support.",
+    "example_ja": "カスタマーサポートを除き、すべてのオフィスは月曜日に休業いたします。",
+    "category": "7位：with ＋ 名詞 (4位)"
+  },
+  {
+    "front": "with (   )  [自信を持って]",
+    "answer": "with confidence",
+    "word": "with confidence",
+    "meaning": "自信を持って",
+    "example": "Thorough preparation enables presenters to answer tough questions with confidence.",
+    "example_ja": "入念な準備をすることで、発表者は厳しい質問にも自信を持って答えられます。",
+    "category": "7位：with ＋ 名詞 (5位)"
+  },
+  {
+    "front": "with (   )  [丁寧に・気をつけて]",
+    "answer": "with care",
+    "word": "with care",
+    "meaning": "丁寧に・気をつけて",
+    "example": "Fragile glass jars are packed with care to prevent breakage during transit.",
+    "example_ja": "割れやすいガラス瓶は輸送中の破損を防ぐため丁寧に梱包されます。",
+    "category": "7位：with ＋ 名詞 (6位)"
+  },
+  {
+    "front": "with (   )  [満足して]",
+    "answer": "with satisfaction",
+    "word": "with satisfaction",
+    "meaning": "満足して",
+    "example": "The board reviewed the quarterly export figures with great satisfaction.",
+    "example_ja": "取締役会は四半期の輸出実績を大いに満足して確認しました。",
+    "category": "7位：with ＋ 名詞 (7位)"
+  },
+  {
+    "front": "with (   )  [許可を得て]",
+    "answer": "with permission",
+    "word": "with permission",
+    "meaning": "許可を得て",
+    "example": "Photographs of the production floor may only be taken with prior permission.",
+    "example_ja": "製造フロアの写真撮影は事前の許可を得た場合にのみ可能です。",
+    "category": "7位：with ＋ 名詞 (8位)"
+  },
+  {
+    "front": "with (   ) to  [〜に関連して・参照して]",
+    "answer": "with reference to",
+    "word": "with reference to",
+    "meaning": "〜に関連して・参照して",
+    "example": "With reference to your order number, the parcel was dispatched this morning.",
+    "example_ja": "ご注文番号の件につきまして、小包は今朝発送いたしました。",
+    "category": "7位：with ＋ 名詞 (9位)"
+  },
+  {
+    "front": "with (   )  [熱意を持って]",
+    "answer": "with enthusiasm",
+    "word": "with enthusiasm",
+    "meaning": "熱意を持って",
+    "example": "Local retailers welcomed the new regional branding campaign with enthusiasm.",
+    "example_ja": "地元の小売業者は新しい地域ブランディングキャンペーンを熱意を持って歓迎しました。",
+    "category": "7位：with ＋ 名詞 (10位)"
+  },
+  {
+    "front": "under (   )  [建設中で・工事中で]",
+    "answer": "under construction",
+    "word": "under construction",
+    "meaning": "建設中で・工事中で",
+    "example": "The new automated cold warehouse is currently under construction.",
+    "example_ja": "新しい自動冷蔵倉庫は現在建設中です。",
+    "category": "8位：under ＋ 名詞 (1位)"
+  },
+  {
+    "front": "under (   )  [検討中で・審査中で]",
+    "answer": "under review",
+    "word": "under review",
+    "meaning": "検討中で・審査中で",
+    "example": "Your proposal for reducing packaging waste is still under review.",
+    "example_ja": "包装廃棄物を削減するためのご提案は現在審査中です。",
+    "category": "8位：under ＋ 名詞 (2位)"
+  },
+  {
+    "front": "under (   )  [保証期間中で]",
+    "answer": "under warranty",
+    "word": "under warranty",
+    "meaning": "保証期間中で",
+    "example": "Any mechanical defects will be repaired free of charge while under warranty.",
+    "example_ja": "保証期間中であれば、いかなる機械的故障も無料で修理されます。",
+    "category": "8位：under ＋ 名詞 (3位)"
+  },
+  {
+    "front": "under (   )  [進行中で・始まって]",
+    "answer": "under way",
+    "word": "under way",
+    "meaning": "進行中で・始まって",
+    "example": "Preparations for the annual food safety audit are already under way.",
+    "example_ja": "年次食品安全監査の準備はすでに進行中です。",
+    "category": "8位：under ＋ 名詞 (4位)"
+  },
+  {
+    "front": "under (   )  [プレッシャーを受けて]",
+    "answer": "under pressure",
+    "word": "under pressure",
+    "meaning": "プレッシャーを受けて",
+    "example": "Line supervisors must make calm decisions even when working under pressure.",
+    "example_ja": "現場監督者はプレッシャーのかかる状況下でも冷静な判断を下さなければなりません。",
+    "category": "8位：under ＋ 名詞 (5位)"
+  },
+  {
+    "front": "under (   )  [考慮中で・検討中で]",
+    "answer": "under consideration",
+    "word": "under consideration",
+    "meaning": "考慮中で・検討中で",
+    "example": "Expanding our distribution network to overseas markets is under consideration.",
+    "example_ja": "販売網を海外市場へ拡大することが現在検討されています。",
+    "category": "8位：under ＋ 名詞 (6位)"
+  },
+  {
+    "front": "under (   )  [管理下に置かれて・制御されて]",
+    "answer": "under control",
+    "word": "under control",
+    "meaning": "管理下に置かれて・制御されて",
+    "example": "Technicians quickly brought the minor temperature fluctuation under control.",
+    "example_ja": "技術者たちは軽微な温度変動を迅速に制御下に置きました。",
+    "category": "8位：under ＋ 名詞 (7位)"
+  },
+  {
+    "front": "under (   )  [監督のもとで]",
+    "answer": "under supervision",
+    "word": "under supervision",
+    "meaning": "監督のもとで",
+    "example": "Newly hired trainees operate machinery under the supervision of a senior lead.",
+    "example_ja": "新入社員の研修生はシニアリーダーの監督のもとで機械を操作します。",
+    "category": "8位：under ＋ 名詞 (8位)"
+  },
+  {
+    "front": "under the (   )  [〜という印象・思い込みを持って]",
+    "answer": "under the impression",
+    "word": "under the impression",
+    "meaning": "〜だと思い込んで",
+    "example": "We were under the impression that the contract had already been signed.",
+    "example_ja": "私たちはその契約がすでに署名済みであると思い込んでいました。",
+    "category": "8位：under ＋ 名詞 (9位)"
+  },
+  {
+    "front": "under no (   )  [〜する義務は一切ない]",
+    "answer": "under no obligation",
+    "word": "under no obligation",
+    "meaning": "〜する義務は一切ない",
+    "example": "Customers who request a free sample are under no obligation to buy.",
+    "example_ja": "無料サンプルを請求されたお客様に購入の義務は一切ありません。",
+    "category": "8位：under ＋ 名詞 (10位)"
+  },
+  {
+    "front": "out of (   )  [在庫切れで]",
+    "answer": "out of stock",
+    "word": "out of stock",
+    "meaning": "在庫切れで",
+    "example": "Due to high seasonal demand, the gift boxes are temporarily out of stock.",
+    "example_ja": "季節的な高い需要のため、ギフトボックスは一時的に在庫切れです。",
+    "category": "9位：out of ＋ 名詞 (1位)"
+  },
+  {
+    "front": "out of (   )  [故障中で]",
+    "answer": "out of order",
+    "word": "out of order",
+    "meaning": "故障中で",
+    "example": "The elevator near the east loading dock is temporarily out of order.",
+    "example_ja": "東側荷捌き場近くのエレベーターは一時的に故障中です。",
+    "category": "9位：out of ＋ 名詞 (2位)"
+  },
+  {
+    "front": "out of (   )  [時代遅れで・期限切れで]",
+    "answer": "out of date",
+    "word": "out of date",
+    "meaning": "時代遅れで・期限切れで",
+    "example": "Please discard any safety manuals that are out of date.",
+    "example_ja": "期限切れ（旧版）の安全マニュアルはすべて廃棄してください。",
+    "category": "9位：out of ＋ 名詞 (3位)"
+  },
+  {
+    "front": "out of (   )  [手の届かないところに]",
+    "answer": "out of reach",
+    "word": "out of reach",
+    "meaning": "手の届かないところに",
+    "example": "Keep all industrial cleaning agents safely out of reach of unauthorized staff.",
+    "example_ja": "すべての業務用洗浄剤は関係者以外の手の届かない場所に安全に保管してください。",
+    "category": "9位：out of ＋ 名詞 (4位)"
+  },
+  {
+    "front": "out of (   )  [出張中で・不在で]",
+    "answer": "out of town",
+    "word": "out of town",
+    "meaning": "出張中で・街を離れて",
+    "example": "The sales director will be out of town attending a conference until Thursday.",
+    "example_ja": "営業部長は木曜日まで会議出席のため出張中です。",
+    "category": "9位：out of ＋ 名詞 (5位)"
+  },
+  {
+    "front": "out of (   )  [失業中で・仕事がなくて]",
+    "answer": "out of work",
+    "word": "out of work",
+    "meaning": "失業中で",
+    "example": "The regional job fair aims to support workers who are currently out of work.",
+    "example_ja": "地域の就職フェアは現在求職中の方々を支援することを目的としています。",
+    "category": "9位：out of ＋ 名詞 (6位)"
+  },
+  {
+    "front": "out of (   )  [絶版になって]",
+    "answer": "out of print",
+    "word": "out of print",
+    "meaning": "絶版になって",
+    "example": "The first edition of that technical engineering handbook is now out of print.",
+    "example_ja": "その技術工学ハンドブックの初版は現在絶版となっています。",
+    "category": "9位：out of ＋ 名詞 (7位)"
+  },
+  {
+    "front": "out of (   )  [制御不能になって]",
+    "answer": "out of control",
+    "word": "out of control",
+    "meaning": "制御不能になって",
+    "example": "Without regular maintenance, repair costs can quickly spiral out of control.",
+    "example_ja": "定期的なメンテナンスを怠ると、修理コストが急激に制御不能になることがあります。",
+    "category": "9位：out of ＋ 名詞 (8位)"
+  },
+  {
+    "front": "out of (   )  [場違いで・本来の場所にない]",
+    "answer": "out of place",
+    "word": "out of place",
+    "meaning": "場違いで・本来の場所にない",
+    "example": "Inspectors immediately notice if any tool on the assembly line is out of place.",
+    "example_ja": "検査官は組立ライン上の工具が本来の場所にないとすぐに気づきます。",
+    "category": "9位：out of ＋ 名詞 (9位)"
+  },
+  {
+    "front": "out of the (   )  [問題外で・不可能で]",
+    "answer": "out of question",
+    "word": "out of question",
+    "meaning": "問題外で・不可能で",
+    "example": "Compromising on food hygiene standards is completely out of the question.",
+    "example_ja": "食品衛生基準で妥協することはまったく問題外です。",
+    "category": "9位：out of ＋ 名詞 (10位)"
+  },
+  {
+    "front": "within (   )  [手の届く範囲に]",
+    "answer": "within reach",
+    "word": "within reach",
+    "meaning": "手の届く範囲に",
+    "example": "Emergency stop buttons are installed within easy reach of every operator.",
+    "example_ja": "緊急停止ボタンはすべての作業員の手の届きやすい場所に設置されています。",
+    "category": "10位：within / over ＋ 名詞 (1位)"
+  },
+  {
+    "front": "within (   )  [予算内で]",
+    "answer": "within budget",
+    "word": "within budget",
+    "meaning": "予算内で",
+    "example": "The engineering team completed the line upgrade on time and within budget.",
+    "example_ja": "技術チームはラインのアップグレードを期限内かつ予算内で完了しました。",
+    "category": "10位：within / over ＋ 名詞 (2位)"
+  },
+  {
+    "front": "within five business (   )  [5営業日以内に]",
+    "answer": "within business days",
+    "word": "within business days",
+    "meaning": "営業日以内に",
+    "example": "Refunds are typically processed within five business days of receiving returns.",
+    "example_ja": "返金は通常、返品を受領してから5営業日以内に処理されます。",
+    "category": "10位：within / over ＋ 名詞 (3位)"
+  },
+  {
+    "front": "within (   ) distance  [徒歩圏内に]",
+    "answer": "within walking distance",
+    "word": "within walking distance",
+    "meaning": "徒歩圏内に",
+    "example": "Several business hotels are located within walking distance of the station.",
+    "example_ja": "複数のビジネスホテルが駅の徒歩圏内に位置しています。",
+    "category": "10位：within / over ＋ 名詞 (4位)"
+  },
+  {
+    "front": "within the (   )  [社内で]",
+    "answer": "within the company",
+    "word": "within the company",
+    "meaning": "社内で",
+    "example": "Management prefers to promote qualified leaders from within the company.",
+    "example_ja": "経営陣は社内から適任のリーダーを昇進させることを好みます。",
+    "category": "10位：within / over ＋ 名詞 (5位)"
+  },
+  {
+    "front": "over the (   )  [電話で・電話越しに]",
+    "answer": "over the phone",
+    "word": "over the phone",
+    "meaning": "電話で・電話越しに",
+    "example": "Our support specialists can resolve most software issues over the phone.",
+    "example_ja": "当社のサポート専門家はほとんどのソフトの不具合を電話越しに解決できます。",
+    "category": "10位：within / over ＋ 名詞 (6位)"
+  },
+  {
+    "front": "over the next (   )  [今後1年間にわたって]",
+    "answer": "over the next year",
+    "word": "over the next year",
+    "meaning": "今後1年間にわたって",
+    "example": "We plan to invest heavily in solar power over the next year.",
+    "example_ja": "当社は今後1年間にわたって太陽光発電に重点的に投資する計画です。",
+    "category": "10位：within / over ＋ 名詞 (7位)"
+  },
+  {
+    "front": "over the (   )  [週末にかけて]",
+    "answer": "over the weekend",
+    "word": "over the weekend",
+    "meaning": "週末にかけて",
+    "example": "IT technicians will upgrade the central database server over the weekend.",
+    "example_ja": "IT技術者は週末にかけて中央データベースサーバーを更新します。",
+    "category": "10位：within / over ＋ 名詞 (8位)"
+  },
+  {
+    "front": "over (   )  [予算オーバーで]",
+    "answer": "over budget",
+    "word": "over budget",
+    "meaning": "予算オーバーで",
+    "example": "Unexpected shipping surcharges pushed the renovation project slightly over budget.",
+    "example_ja": "予期せぬ輸送サーチャージにより、改修プロジェクトはわずかに予算オーバーとなりました。",
+    "category": "10位：within / over ＋ 名詞 (9位)"
+  },
+  {
+    "front": "concern (   )  [〜に対する懸念]",
+    "answer": "concern over",
+    "word": "concern over",
+    "meaning": "〜に対する懸念",
+    "example": "Retailers expressed concern over rising raw material costs this autumn.",
+    "example_ja": "小売業者は今秋の原材料費の高騰に対する懸念を表明しました。",
+    "category": "10位：within / over ＋ 名詞 (10位)"
+  }
+]
